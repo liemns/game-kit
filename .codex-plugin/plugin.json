@@ -1,10 +1,19 @@
 {
   "name": "gamekit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Game development workflows with shared contracts, compact context, evidence gates and cached update checks.",
   "author": {
     "name": "liemns",
     "url": "https://github.com/liemns"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "interface": {
+    "displayName": "GameKit",
+    "shortDescription": "Game art, code standards, QA and runtime validation.",
+    "developerName": "liemns",
+    "category": "Coding",
+    "websiteURL": "https://github.com/liemns/game-kit",
+    "composerIcon": "./assets/gamekit.png",
+    "logo": "./assets/gamekit.png"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "name": "gamekit-local",
   "interface": {
-    "displayName": "GameKit Local"
+    "displayName": "GameKit"
   },
   "plugins": [
     {

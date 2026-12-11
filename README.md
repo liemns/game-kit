@@ -1,5 +1,7 @@
 # GameKit
 
+<img src="assets/gamekit.png" alt="GameKit" width="128" height="128">
+
 Khung plugin game dùng chung cho **Codex, Gemini CLI và Claude Code**. Python 3.10+, không cần thư viện Python bên ngoài.
 
 ## Có gì

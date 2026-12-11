@@ -1,7 +1,7 @@
 {
   "name": "gamekit",
   "display_name": "GameKit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "schema_version": 1,
   "python_min": "3.10",
   "repository": "liemns/game-kit",
