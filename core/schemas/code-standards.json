@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "properties": {
+    "approval": {
+      "type": "string",
+      "enum": [
+        "proposal",
+        "approved"
+      ]
+    },
+    "native_configs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "patterns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "approval",
+    "native_configs",
+    "patterns",
+    "rules"
+  ],
+  "additionalProperties": false
+}

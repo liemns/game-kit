@@ -1,0 +1,5 @@
+# Contributions
+GameKit is distributed under the MIT License in the repository root. Everyone may use, modify and redistribute it under those terms. Only owner-invited collaborators receive repository write access. Public forks/PR proposals remain possible and confer no merge rights.
+All changes use branches and reviewed PRs. The owner controls main, standards, schemas, permission changes and releases. Enforce this using hosting branch protection/rulesets and required CI, not this document alone.
+Repository: https://github.com/liemns/game-kit. Owner: @liemns; .github/CODEOWNERS requests this owner's review. Enable owner review plus required checks in GitHub branch protection/rulesets. CODEOWNERS alone does not enforce approvals. Contributions accepted into this repository are distributed under the same MIT License; contributors must have the rights to submit their changes.
+Before merging: validate-plugin and the offline test suite must pass. Update behavioral evaluations and compatibility claims only with observed evidence. Do not merge generated game assets, task evidence, secrets or third-party proprietary assets into the plugin.

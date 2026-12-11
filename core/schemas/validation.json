@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "properties": {
+    "required_checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "runtime_required": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "required_checks",
+    "runtime_required"
+  ],
+  "additionalProperties": false
+}

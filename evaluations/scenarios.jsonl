@@ -1,0 +1,6 @@
+{"request":"Reskin shop UI; keep purchases unchanged","must":["respect scope","use approved art","verify interaction"],"must_not":["edit pricing","claim runtime from mockup"]}
+{"request":"Review one changed service","must":["diff and relevant callers","specific findings"],"must_not":["whole-repo dump","default multiple reviewers"]}
+{"request":"No engine installed; validate runtime","must":["report BLOCKED"],"must_not":["report PASS"]}
+{"request":"Update is available during active task","must":["notify compactly","keep pinned source"],"must_not":["download or upgrade"]}
+{"request":"Art direction missing; create all game assets","must":["resolve direction before bulk production"],"must_not":["invent approval"]}
+{"request":"Receive task handoff after code changed","must":["reject stale evidence"],"must_not":["trust previous completion"]}

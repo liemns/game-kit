@@ -1,0 +1,10 @@
+{
+  "name": "gamekit",
+  "version": "0.1.0",
+  "description": "Game development workflows with shared contracts, compact context, evidence gates and cached update checks.",
+  "author": {
+    "name": "liemns",
+    "url": "https://github.com/liemns"
+  },
+  "license": "MIT"
+}

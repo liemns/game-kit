@@ -1,0 +1,42 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "engine": {
+      "type": "string"
+    },
+    "engine_version": {
+      "type": "string"
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "approval": {
+      "type": "string",
+      "enum": [
+        "proposal",
+        "approved"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "name",
+    "engine",
+    "engine_version",
+    "platforms",
+    "approval"
+  ],
+  "additionalProperties": false
+}

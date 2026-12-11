@@ -1,0 +1,20 @@
+{
+  "codex": {
+    "manifest": ".codex-plugin/plugin.json",
+    "status": "manifest_scaffold",
+    "shared_skills": true
+  },
+  "claude_code": {
+    "manifest": ".claude-plugin/plugin.json",
+    "status": "manifest_scaffold",
+    "shared_skills": true
+  },
+  "gemini_cli": {
+    "manifest": "gemini-extension.json",
+    "status": "manifest_scaffold",
+    "shared_skills": true
+  },
+  "web_chat_apps": {
+    "status": "not_supported_in_this_scaffold"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "gamekit",
+  "display_name": "GameKit",
+  "version": "0.1.0",
+  "schema_version": 1,
+  "python_min": "3.10",
+  "repository": "liemns/game-kit",
+  "update": {
+    "enabled": true,
+    "interval_hours": 24,
+    "timeout_seconds": 3,
+    "auto_install": false
+  },
+  "external_auditors": {
+    "sonarqube": "optional; not installed",
+    "pr_review_toolkit": "optional; Claude Code adapter required",
+    "superpowers": "optional; do not load a second orchestrator by default"
+  },
+  "license": "MIT"
+}

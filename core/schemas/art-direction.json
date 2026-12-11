@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "properties": {
+    "approval": {
+      "type": "string",
+      "enum": [
+        "proposal",
+        "approved"
+      ]
+    },
+    "profile": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tokens": {
+      "type": "object"
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "approval",
+    "profile",
+    "references",
+    "tokens",
+    "decisions"
+  ],
+  "additionalProperties": false
+}

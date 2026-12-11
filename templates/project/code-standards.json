@@ -1,0 +1,9 @@
+{
+  "approval": "proposal",
+  "native_configs": [],
+  "patterns": [],
+  "rules": [
+    "Follow existing conventions",
+    "No unsolicited dependencies or broad refactors"
+  ]
+}

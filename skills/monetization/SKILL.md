@@ -1,0 +1,10 @@
+---
+name: monetization
+description: Design or integrate ads, IAP and economy flows with sandbox validation.
+---
+
+Read ../../core/contract.md once per session. Before every invocation run `python "<plugin-root>/tools/gamekit.py" preflight --project "<game-root>" --skill monetization`; add `--task <id>` for task work. Plugin-root is two levels above this skill directory. Load only listed context. If preflight is BLOCKED, do not continue dependent mutations.
+
+Read project monetization policy and existing integration. Cover success, failure, cancellation, timeout, duplicate callback, restore and offline behavior where relevant. Validate server/client responsibility and entitlement consistency. Default to sandbox; production prices, placements and release changes require task authorization.
+
+Use ../../core/workflow.md for task creation and handoff only when needed. Return a short result, findings, checks and remaining blockers.

@@ -1,0 +1,14 @@
+{
+  "name": "gamekit-local",
+  "owner": {
+    "name": "liemns"
+  },
+  "plugins": [
+    {
+      "name": "gamekit",
+      "source": "./",
+      "description": "Game development workflows with shared contracts, compact context, evidence gates and cached update checks."
+    }
+  ],
+  "description": "Shared game development skills, code standards and evidence-based validation."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "gamekit",
+  "version": "0.1.0",
+  "description": "Game development workflows with shared contracts, compact context, evidence gates and cached update checks.",
+  "contextFileName": "GEMINI.md"
+}

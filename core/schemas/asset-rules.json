@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "properties": {
+    "approval": {
+      "type": "string",
+      "enum": [
+        "proposal",
+        "approved"
+      ]
+    },
+    "units": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "budgets": {
+      "type": "object"
+    },
+    "naming": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "export_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "approval",
+    "units",
+    "budgets",
+    "naming",
+    "export_rules"
+  ],
+  "additionalProperties": false
+}

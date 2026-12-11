@@ -1,0 +1,22 @@
+{
+  "id": "pixel-art",
+  "status": "proposal",
+  "principles": [
+    "Consistent pixel grid",
+    "Controlled palette",
+    "Intentional clusters and outline rules"
+  ],
+  "review": [
+    "Integer scaling where specified",
+    "Consistent pixel density",
+    "Animation readability"
+  ],
+  "project_must_define": [
+    "reference images",
+    "logical resolution",
+    "palette",
+    "sprite grid",
+    "filtering and scaling",
+    "animation timing"
+  ]
+}

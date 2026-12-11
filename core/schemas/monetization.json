@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "properties": {
+    "approval": {
+      "type": "string",
+      "enum": [
+        "proposal",
+        "approved"
+      ]
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "sandbox",
+        "production"
+      ]
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "approval",
+    "environment",
+    "providers",
+    "rules"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,71 @@
+{
+  "project-bootstrap": [
+    "project.json",
+    "code-standards.json",
+    "art-direction.json",
+    "validation.json"
+  ],
+  "art-direction": [
+    "project.json",
+    "art-direction.json"
+  ],
+  "ui-reskin": [
+    "project.json",
+    "art-direction.json",
+    "code-standards.json",
+    "architecture.json"
+  ],
+  "model-3d": [
+    "project.json",
+    "art-direction.json",
+    "asset-rules.json"
+  ],
+  "runtime-validation": [
+    "project.json",
+    "runtime-budget.json",
+    "validation.json"
+  ],
+  "game-qa": [
+    "project.json",
+    "validation.json"
+  ],
+  "monetization": [
+    "project.json",
+    "monetization.json",
+    "architecture.json",
+    "validation.json"
+  ],
+  "codebase-audit": [
+    "project.json",
+    "code-standards.json",
+    "architecture.json"
+  ],
+  "coding-standards": [
+    "project.json",
+    "code-standards.json"
+  ],
+  "architecture-guard": [
+    "project.json",
+    "architecture.json"
+  ],
+  "feature-implementation": [
+    "project.json",
+    "code-standards.json",
+    "architecture.json"
+  ],
+  "safe-refactor": [
+    "project.json",
+    "code-standards.json",
+    "architecture.json",
+    "validation.json"
+  ],
+  "code-review": [
+    "project.json",
+    "code-standards.json",
+    "architecture.json"
+  ],
+  "code-validation": [
+    "project.json",
+    "validation.json"
+  ]
+}

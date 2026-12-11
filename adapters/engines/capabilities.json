@@ -1,0 +1,35 @@
+{
+  "unity": {
+    "status": "not_tested",
+    "required": [
+      "exact editor version",
+      "compile command",
+      "test runner",
+      "runtime evidence collector"
+    ]
+  },
+  "godot": {
+    "status": "not_tested",
+    "required": [
+      "exact engine version",
+      "import validation",
+      "test/runtime commands"
+    ]
+  },
+  "unreal": {
+    "status": "not_tested",
+    "required": [
+      "exact engine version",
+      "build command",
+      "automation runner"
+    ]
+  },
+  "blender": {
+    "status": "not_tested",
+    "required": [
+      "exact Blender version",
+      "mesh audit",
+      "export and target import validation"
+    ]
+  }
+}

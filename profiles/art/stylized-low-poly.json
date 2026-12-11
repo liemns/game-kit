@@ -1,0 +1,20 @@
+{
+  "id": "stylized-low-poly",
+  "status": "proposal",
+  "principles": [
+    "Readable silhouettes",
+    "Intentional large shapes",
+    "Limited material palette"
+  ],
+  "review": [
+    "Silhouette at game-camera distance",
+    "Consistent shape language and palette",
+    "Lighting consistent with approved references"
+  ],
+  "project_must_define": [
+    "reference images",
+    "scale",
+    "triangle/material/texture budgets",
+    "UI relationship"
+  ]
+}

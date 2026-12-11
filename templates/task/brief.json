@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "TASK-001",
+  "skill": "ui-reskin",
+  "goal": "",
+  "acceptance_revision": 1,
+  "scope": {
+    "allowed": [],
+    "excluded": []
+  },
+  "acceptance": []
+}

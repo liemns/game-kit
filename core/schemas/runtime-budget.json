@@ -1,0 +1,34 @@
+{
+  "type": "object",
+  "properties": {
+    "approval": {
+      "type": "string",
+      "enum": [
+        "proposal",
+        "approved"
+      ]
+    },
+    "devices": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limits": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "approval",
+    "devices",
+    "scenarios",
+    "limits"
+  ],
+  "additionalProperties": false
+}
