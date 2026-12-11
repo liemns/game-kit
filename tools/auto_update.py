@@ -143,4 +143,3 @@ def apply(metadata, result, project, cache_dir, task=None, now=None, runner=None
             except OSError:
                 pass
     return result
-
