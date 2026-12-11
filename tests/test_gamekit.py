@@ -21,6 +21,7 @@ class Updates(unittest.TestCase):
         self.cache = Path(self.temp.name)
         self.meta = copy.deepcopy(gamekit.metadata())
         self.meta["repository"] = "example/gamekit"
+        self.meta["update"]["source"] = "release"
         self.calls = []
     def fetch(self, url, timeout):
         self.calls.append((url, timeout))

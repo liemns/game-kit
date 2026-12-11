@@ -12,6 +12,7 @@ from pathlib import Path
 from common import (ROOT, config_digest, contained, digest, git, load, revision,
                     save, source_digest, task_dir, validate)
 from update import check, version
+from auto_update import apply as apply_update
 
 def metadata():
     data = load(ROOT / "gamekit.json")
@@ -122,10 +123,14 @@ def preflight(args):
     if args.task:
         context.extend([".gamekit/tasks/" + args.task + "/brief.json",
                         ".gamekit/tasks/" + args.task + "/handoff.json"])
-    return {"status": "BLOCKED" if errors else "READY", "skill": args.skill,
+    update = check(data, project / ".gamekit" / "cache", offline=args.offline)
+    if not errors and not args.offline:
+        update = apply_update(data, update, project, project / ".gamekit" / "cache", task=args.task)
+    reload_needed = update.get("install_status") == "UPDATED_RELOAD_REQUIRED"
+    return {"status": "BLOCKED" if errors else ("RELOAD_REQUIRED" if reload_needed else "READY"), "skill": args.skill,
             "version": data["version"], "context": context,
             "unapproved_profiles": proposal,
-            "update": check(data, project / ".gamekit" / "cache", offline=args.offline),
+            "update": update,
             "errors": errors, "note": "READY means structurally valid; resolve relevant unapproved decisions before dependent edits."}
 
 def run_checks(args):
@@ -264,6 +269,9 @@ def verify_task(args):
                     errors.append("Check log digest mismatch: " + name)
         except (OSError, ValueError, KeyError, TypeError) as exc:
             errors.append("Required check evidence unavailable: " + str(exc))
+    if not errors:
+        save(folder / "completion.json", {"status": "VERIFIED", "revision": head,
+                                          "brief_digest": digest(folder / "brief.json")})
     return {"status": "FAIL" if errors else "PASS", "task": args.task, "errors": errors,
             "note": "Structural verification only; approval authenticity and evidence quality require owner review."}
 
@@ -299,13 +307,21 @@ def validate_plugin(args):
     return {"status": "FAIL" if errors else "PASS", "skills": len(routes), "errors": errors,
             "host_validation": "separate native validation/smoke tests required"}
 
+
+def close_task(args):
+    folder = task_dir(args.project, args.task)
+    if not (folder / "lock.json").is_file() or not args.reason.strip():
+        raise ValueError("Existing task and nonempty cancellation reason required")
+    save(folder / "completion.json", {"status": "CANCELLED", "reason": args.reason.strip()})
+    return {"status": "CANCELLED", "task": args.task}
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("init-project", "init-task", "seal-task", "preflight", "run-checks", "verify-task"):
+    for name in ("init-project", "init-task", "seal-task", "preflight", "run-checks", "verify-task", "close-task"):
         command = commands.add_parser(name)
         command.add_argument("--project", type=Path, default=Path.cwd())
-        if name in ("init-task", "seal-task", "run-checks", "verify-task"):
+        if name in ("init-task", "seal-task", "run-checks", "verify-task", "close-task"):
             command.add_argument("--task", required=True)
         elif name == "preflight":
             command.add_argument("--task")
@@ -314,6 +330,8 @@ def main(argv=None):
         if name == "init-task":
             command.add_argument("--goal", required=True)
             command.add_argument("--allow", action="append", required=True)
+        if name == "close-task":
+            command.add_argument("--reason", required=True)
         if name == "run-checks":
             command.add_argument("--check", action="append", required=True)
         if name == "preflight":

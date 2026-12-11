@@ -1,7 +1,7 @@
 {
   "name": "gamekit",
   "display_name": "GameKit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "schema_version": 1,
   "python_min": "3.10",
   "repository": "liemns/game-kit",
@@ -9,7 +9,8 @@
     "enabled": true,
     "interval_hours": 24,
     "timeout_seconds": 3,
-    "auto_install": false
+    "auto_install": true,
+    "source": "main"
   },
   "external_auditors": {
     "sonarqube": "optional; not installed",

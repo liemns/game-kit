@@ -1,6 +1,6 @@
 {
   "name": "gamekit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Game development workflows with shared contracts, compact context, evidence gates and cached update checks.",
   "author": {
     "name": "liemns",

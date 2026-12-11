@@ -9,7 +9,7 @@ Khung plugin game dùng chung cho **Codex, Gemini CLI và Claude Code**. Python 
 - 14 skill ngắn: bootstrap, art direction, UI reskin, 3D, runtime, QA, monetization và chuẩn hóa/review code.
 - Một lõi tiêu chuẩn, một nguồn skill cho ba agent; không sao chép ba bộ hướng dẫn.
 - Project profile JSON có schema; task có scope, tiêu chí nghiệm thu, khóa phiên bản và handoff.
-- Kiểm tra cập nhật chỉ lấy metadata GitHub release, cache 24 giờ; không tải/cài bản mới.
+- Tự kiểm tra phiên bản trên main, cache 24 giờ; tự cập nhật qua CLI của host khi dự án không có task mở.
 - Runner cho các lệnh kiểm tra đã cấu hình, báo cáo gọn; xác minh revision, phạm vi và SHA-256 bằng chứng.
 - Hai art profile mẫu: stylized low-poly và pixel art. Chúng là đề xuất, chưa phải art direction đã duyệt.
 
@@ -73,15 +73,19 @@ Validator kiểm tra cấu trúc và tính nhất quán, không xác thực đ�
 
 Task/evidence/cache được bỏ qua Git trong game theo mặc định; dùng lưu trữ artifact riêng nếu cần chia sẻ. Không bỏ secrets vào log.
 
-## Cập nhật tiết kiệm token
+## Tự cập nhật tiết kiệm token
 
-gamekit.json có:
+Từ GameKit 0.1.2, preflight tự kiểm tra gamekit.json trên nhánh main của liemns/game-kit, tối đa mỗi 24 giờ cho mỗi dự án. Khi có version stable mới và không có task mở, nó tự gọi trình quản lý plugin tương ứng:
 
-- repository: liemns/game-kit, tương ứng https://github.com/liemns/game-kit.
-- update.enabled: true.
-- update.interval_hours: 24.
-- update.timeout_seconds: 3.
-- update.auto_install: false, không được bật trong scaffold này.
+- Codex: refresh marketplace chứa bản đã cài, sau đó cài phiên bản mới của gamekit.
+- Claude Code: refresh marketplace chứa bản đã cài, sau đó update gamekit.
+- Gemini CLI: update extension gamekit.
+
+Không tự cài CLI còn thiếu; không sửa trực tiếp cache plugin, không chạy script từ metadata remote, không bỏ qua trust/consent hoặc quyền của ứng dụng. Trên Windows, Gemini dạng npm được gọi qua node và entry JS chính thức, không qua shell/batch.
+
+**Đây là cập nhật khi gọi skill, không phải realtime hoặc chạy nền khi ứng dụng đã đóng.** Nếu ứng dụng cần reload, preflight trả RELOAD_REQUIRED và dừng bước sửa đổi; reload plugin hoặc mở phiên mới rồi gọi lại skill. Phần lõi và luồng Codex được kiểm tra tại đây; adapter Claude/Gemini có unit tests nhưng vẫn cần smoke-test thực tế trên các host đó.
+
+gamekit.json mặc định đặt update.enabled=true, auto_install=true, source=main, interval_hours=24. Chỉ lấy metadata bản stable x.y.z; không cần GitHub Release. Khi phát hành, phải tăng version đồng bộ trong gamekit.json và ba manifest rồi push. Commit không tăng version không kích hoạt cài bản mới. Có thể chọn source=release nếu muốn chỉ phát hành qua GitHub Releases.
 
 ~~~powershell
 python tools/gamekit.py update-check --project "D:/Games/MyGame"
@@ -89,13 +93,17 @@ python tools/gamekit.py update-check --project "D:/Games/MyGame" --offline
 python tools/gamekit.py update-check --project "D:/Games/MyGame" --force
 ~~~
 
-Chỉ gọi GitHub releases/latest cho bản stable x.y.z. Không cần token GitHub; không nhận URL tùy ý hay redirect, không tải artifact, không chạy nội dung remote. Cả lỗi mạng/rate limit đều được cache 24h để tránh gọi lặp. --force chủ động bỏ qua TTL; --offline không gọi mạng.
+update-check chỉ kiểm tra; preflight mới tự cài. Để tắt cài tự động, đặt GAMEKIT_AUTO_UPDATE=0 cho tiến trình. --offline không kiểm tra mạng hay cài đặt. Cache lỗi metadata và lần cài thất bại giữ 24 giờ; lỗi không chặn sử dụng bản hiện tại. Cache nội bộ được ghi nguyên tử, bước cài có khóa tránh chạy trùng.
 
-Nguồn chưa cấu hình trả UNCONFIGURED; repo chưa có release trả UNAVAILABLE. Không thể kiểm tra bản mới thật trước khi có repo và release công khai.
+Task đang gọi hoặc bất kỳ task mở nào trong .gamekit/tasks của dự án đều làm hoãn cập nhật. verify-task đạt sẽ ghi completion.json. Nếu chủ dự án hủy một task, đóng nó bằng:
 
-Task lock lưu phiên bản và hash nguồn GameKit. Thay source/config/brief giữa task bị phát hiện và chặn tiếp tục; dùng bản đã khóa hoặc bắt đầu task mới sau khi thống nhất migration. Cơ chế này không thể ngăn phần mềm host tự cập nhật plugin bên ngoài GameKit.
+~~~powershell
+python tools/gamekit.py close-task --project "D:/Games/MyGame" --task UI-001 --reason "Owner cancelled this task"
+~~~
 
-Cache cập nhật tách theo dự án, có thể có một request mỗi dự án trong 24h. Khi nhiều tiến trình cùng hết cache, có thể phát sinh request trùng; ghi cache dùng thay thế file nguyên tử.
+Guard này chỉ biết task của dự án đang gọi, không biết các dự án khác hay cập nhật do chính host chạy độc lập. Không bật thêm native auto-update nếu cần giữ guard này làm điểm điều phối duy nhất. Task lock vẫn phát hiện thay đổi GameKit/config/brief và chặn tiếp tục khi sai baseline.
+
+Không tự cập nhật bản checkout dùng để phát triển GameKit. Người đang dùng 0.1.1 trở xuống cần nâng lên 0.1.2 một lần để nhận cơ chế mới; từ đó không cần tự gõ lệnh update cho mỗi bản mới. Chính sách quản trị hoặc quyền của host vẫn có thể yêu cầu người dùng xác nhận.
 
 ## Cài thử theo nền tảng
 
@@ -137,7 +145,7 @@ Nguồn định dạng:
 - Engine adapters mới mô tả capability; chưa có tích hợp Unity/Godot/Unreal/Blender đã kiểm thử.
 - Architecture guard và review là hướng dẫn; chưa có bộ phân tích dependency riêng cho từng ngôn ngữ.
 - SonarQube/PR Review Toolkit/Superpowers là lựa chọn ngoài, chưa cài, chưa bundle; xem core/auditors.md.
-- Không có cơ chế cập nhật/cài đặt tự động hoặc bộ điều phối nhiều agent.
+- Tự cập nhật cần CLI của host và quyền chạy lệnh; không có bộ điều phối nhiều agent.
 - Bộ JSON Schema dùng nội bộ chỉ thực thi type, enum, required, properties, additionalProperties, items, minItems, minLength, pattern, minimum và maximum. Không dùng như validator JSON Schema tổng quát.
 - Bộ tests là kiểm tra công cụ offline; evaluations/scenarios.jsonl là tình huống chờ đánh giá hành vi trên từng agent.
 
