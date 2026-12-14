@@ -1,0 +1,34 @@
+# Changelog
+
+All notable changes to GameKit are documented in this file.
+
+## [0.1.4] - 2026-12-14
+
+### Added
+- Bundled visual reference sheets (`references/images/*.png`) for `origami-model` (minimal cute rabbit, minimal cute crab, predatory boss dragon, cardstock UV texture) and `voxel-model` (4x2 cute animals board, 4x2 heroic bosses board).
+- Added runnable gold-standard Blender 5.x example scripts (`references/examples/*.py`) for `origami-model` (`origami_rabbit_cute.py`, `origami_dragon_boss.py`) and `voxel-model` (`voxel_cute_animals.py`, `voxel_heroic_boss.py`).
+
+### Changed
+- Updated `origami-model` and `voxel-model` `SKILL.md` and `references/style-spec.md` to require inspecting bundled visual references before modeling and visually comparing rendered 4-angle studio sheets against them.
+- Extended `tests/test_gamekit.py` to verify bundled PNG headers, example script syntax/dependencies, and `preflight` `skill_resources`.
+
+## [0.1.3]
+
+### Added
+- Added `origami-model` and `voxel-model` skills with reusable Blender 5.x toolkits (`origami_kit.py`, `voxel_kit.py`) and art profiles (`origami-papercraft.json`, `sharp-voxel.json`).
+- Improved `model-3d` and GameKit 3D modeling workflows.
+
+## [0.1.2]
+
+### Added
+- Added task-aware automatic plugin updates (`tools/auto_update.py`) with 24-hour metadata caching and host CLI adapters.
+
+## [0.1.1]
+
+### Changed
+- Branded GameKit with display name and enlarged 3D icon.
+
+## [0.1.0]
+
+### Added
+- Initial GameKit scaffold with shared skills, JSON schemas, task/evidence validator, and cached update checks.
