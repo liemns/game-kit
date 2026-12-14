@@ -17,7 +17,7 @@ Khung plugin game dùng chung cho **Codex, Gemini CLI và Claude Code**. Python 
 
 | Skill | Dùng khi |
 |---|---|
-| `game-naming` | Đặt tên game và kiểm tra trùng trên App Store, Google Play. |
+| `pro-team-game-naming` | Đặt tên game và kiểm tra trùng trên App Store, Google Play. |
 | `model-3d` | Đổi màu, vật liệu và theme 3D trong playable Three.js một file HTML. |
 | `ui-reskin` | Reskin UI theo reference của Artist và duyệt qua UI Preview Gallery. |
 | `monetization` | Thiết kế hoặc audit monetization TikTok Mini Games và Android theo preset của Gameflix v4.0.0. |
