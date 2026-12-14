@@ -9,7 +9,7 @@
     "project.json",
     "art-direction.json"
   ],
-  "ui-reskin": [
+  "pro-team-ui-reskin": [
     "project.json",
     "art-direction.json",
     "code-standards.json",
