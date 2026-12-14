@@ -1,4 +1,4 @@
-# pro-team-3d-reskin
+# model-3d
 
 Skill reskin nhân vật và môi trường 3D cho game Three.js đóng gói một file HTML (kiểu `Skyforge_Playable_Toon_UI.html`, `sushi-harbor 3.html`, `hatch-drive-standalone.html`). Skill nhắm thị trường US (playable ad và TikTok Mini Games). Skill đọc tên game trong `<title>` và core gameplay, chọn skin thư viện, sinh ảnh concept bằng cách tô màu lại trên screenshot game và ảnh render skin để người dùng duyệt, rồi đổi màu nhân vật và môi trường. Model 3D giữ nguyên hình khối; người chơi mục tiêu mặc định là nam 18-34 mid-core (đổi được lúc duyệt key art). Kết quả là file `reskin_vN_<tên file gốc>.html` chơi được ngay. Gameplay, HUD/UI, icon 2D và âm thanh giữ nguyên.
 
@@ -8,7 +8,7 @@ Phiên bản: **3.0.0** (xem [Thay đổi](#thay-đổi)).
 
 ## Cài đặt
 
-1. Skill đi kèm plugin GameKit, nằm ở `skills/pro-team-3d-reskin` trong thư mục plugin. Không cần chép riêng vào `~/.codex/skills/` hay `~/.claude/skills/`.
+1. Skill đi kèm plugin GameKit, nằm ở `skills/model-3d` trong thư mục plugin. Không cần chép riêng vào `~/.codex/skills/` hay `~/.claude/skills/`.
 2. Cài thư viện cho script (cần Node.js 20 trở lên), chạy trong thư mục skill của plugin:
 
 ```powershell
@@ -39,7 +39,7 @@ Không có thư viện thì skill vẫn chạy, nhưng chỉ sửa trực tiếp
 Gọi skill và đưa file game:
 
 ```
-/pro-team-3d-reskin D:\GameflixProject\SushiHarbor\sushi-harbor 3.html
+/model-3d D:\GameflixProject\SushiHarbor\sushi-harbor 3.html
 ```
 
 Skill hỏi bạn 1 lần lúc đầu, rồi dừng chờ duyệt ở 4 cổng. Nhân vật làm xong và chốt trước, môi trường làm sau:

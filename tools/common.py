@@ -74,7 +74,7 @@ def revision(project):
 
 def plugin_files(folder):
     ignored_dirs = {".git", ".gamekit", "__pycache__", "node_modules", ".library-cache"}
-    local_config = ROOT / "skills" / "pro-team-3d-reskin" / "config.local.json"
+    local_config = ROOT / "skills" / "model-3d" / "config.local.json"
     for current, dirs, files in os.walk(folder):
         dirs[:] = [name for name in dirs if name not in ignored_dirs]
         for name in files:

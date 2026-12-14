@@ -2,6 +2,12 @@
 
 All notable changes to GameKit are documented in this file.
 
+## [0.1.5]
+
+### Changed
+- Updated the `model-3d` and `ui-reskin` instructions for playable reskin workflows.
+- Updated the `model-3d` image generator to support Windows Codex CLI shims and reference paths with spaces.
+
 ## [0.1.4] - 2026-12-14
 
 ### Added

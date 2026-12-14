@@ -87,7 +87,7 @@ class Tasks(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.project = Path(self.temp.name)
-        self.args = argparse.Namespace(project=self.project, task="TASK-1", skill="pro-team-ui-reskin",
+        self.args = argparse.Namespace(project=self.project, task="TASK-1", skill="ui-reskin",
                                        goal="Reskin shop", allow=["src/**"], offline=True)
         gamekit.init_project(self.args)
         self.git("init")

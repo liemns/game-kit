@@ -17,9 +17,9 @@ Khung plugin game dùng chung cho **Codex, Gemini CLI và Claude Code**. Python 
 
 | Skill | Dùng khi |
 |---|---|
-| `pro-team-game-naming` | Đặt tên game và kiểm tra trùng trên App Store, Google Play. |
-| `pro-team-3d-reskin` | Đổi màu, vật liệu và theme 3D trong playable Three.js một file HTML. |
-| `pro-team-ui-reskin` | Reskin UI theo reference của Artist và duyệt qua UI Preview Gallery. |
+| `game-naming` | Đặt tên game và kiểm tra trùng trên App Store, Google Play. |
+| `model-3d` | Đổi màu, vật liệu và theme 3D trong playable Three.js một file HTML. |
+| `ui-reskin` | Reskin UI theo reference của Artist và duyệt qua UI Preview Gallery. |
 | `monetization` | Thiết kế hoặc audit monetization TikTok Mini Games và Android theo preset của Gameflix v4.0.0. |
 | `runtime-validation` | Chẩn đoán runtime, đo hiệu năng và xác minh bản build. Quy trình TikTok có case study Send Me Flying về lần tối ưu của Antigravity và các bản sửa tiếp theo. |
 
@@ -40,7 +40,7 @@ python tools/gamekit.py init-project --project "D:/Games/MyGame"
 Điền các file .gamekit/*.json trong game, chọn quyết định thật và đánh dấu approval phù hợp. Cấu hình formatter/linter/compiler vẫn nằm ở vị trí chuẩn của công cụ; code-standards.json chỉ tham chiếu chúng. Commit cấu hình trước khi tạo task.
 
 ~~~powershell
-python tools/gamekit.py init-task --project "D:/Games/MyGame" --task UI-001 --skill pro-team-ui-reskin --goal "Reskin shop theo art direction đã duyệt" --allow "Assets/Game/UI/Shop/**"
+python tools/gamekit.py init-task --project "D:/Games/MyGame" --task UI-001 --skill ui-reskin --goal "Reskin shop theo art direction đã duyệt" --allow "Assets/Game/UI/Shop/**"
 ~~~
 
 Điền acceptance trong .gamekit/tasks/UI-001/brief.json, ví dụ:
@@ -60,7 +60,7 @@ Chỉ sau khi phạm vi và tiêu chí đã được thống nhất:
 
 ~~~powershell
 python tools/gamekit.py seal-task --project "D:/Games/MyGame" --task UI-001
-python tools/gamekit.py preflight --project "D:/Games/MyGame" --skill pro-team-ui-reskin --task UI-001
+python tools/gamekit.py preflight --project "D:/Games/MyGame" --skill ui-reskin --task UI-001
 ~~~
 
 Preflight trả danh sách context cần đọc và trạng thái cập nhật. READY chỉ có nghĩa cấu trúc hợp lệ; agent vẫn phải giải quyết các quyết định proposal liên quan trước khi sửa.

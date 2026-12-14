@@ -1,9 +1,9 @@
 {
-  "name": "pro-team-3d-reskin-scripts",
+  "name": "model-3d-scripts",
   "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "Helper scripts for the pro-team-3d-reskin skill.",
+  "description": "Helper scripts for the model-3d skill.",
   "engines": {
     "node": ">=20"
   },

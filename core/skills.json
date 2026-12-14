@@ -9,14 +9,14 @@
     "project.json",
     "art-direction.json"
   ],
-  "pro-team-ui-reskin": [
+  "ui-reskin": [
     "project.json",
     "art-direction.json",
     "code-standards.json",
     "architecture.json",
     "validation.json"
   ],
-  "pro-team-3d-reskin": [
+  "model-3d": [
     "project.json",
     "art-direction.json",
     "asset-rules.json",
@@ -84,7 +84,7 @@
     "project.json",
     "validation.json"
   ],
-  "pro-team-game-naming": [
+  "game-naming": [
     "project.json"
   ]
 }
