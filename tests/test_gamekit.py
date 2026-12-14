@@ -227,10 +227,14 @@ class Boundaries(unittest.TestCase):
         for script_rel in (
             "skills/origami-model/scripts/origami_kit.py",
             "skills/voxel-model/scripts/voxel_kit.py",
+            "skills/origami-model/references/examples/origami_rabbit_cute.py",
+            "skills/origami-model/references/examples/origami_dragon_boss.py",
+            "skills/voxel-model/references/examples/voxel_cute_animals.py",
+            "skills/voxel-model/references/examples/voxel_heroic_boss.py",
         ):
             src = (ROOT / script_rel).read_text(encoding="utf-8")
             tree = ast.parse(src, filename=script_rel)
-            allowed_third_party = {"bpy", "bmesh", "mathutils"}
+            allowed_third_party = {"bpy", "bmesh", "mathutils", "origami_kit", "voxel_kit"}
             for node in ast.walk(tree):
                 if isinstance(node, ast.Import):
                     for alias in node.names:
@@ -241,12 +245,45 @@ class Boundaries(unittest.TestCase):
                     top = node.module.split(".")[0]
                     if top not in sys.stdlib_module_names and top not in allowed_third_party:
                         self.fail(f"Unexpected dependency {top} in {script_rel}")
+        for img_rel in (
+            "skills/origami-model/references/images/ref-origami-cute-rabbit.png",
+            "skills/origami-model/references/images/ref-origami-cute-crab.png",
+            "skills/origami-model/references/images/ref-origami-boss-dragon.png",
+            "skills/origami-model/references/images/ref-origami-uv-texture.png",
+            "skills/voxel-model/references/images/ref-voxel-cute-sheet.png",
+            "skills/voxel-model/references/images/ref-voxel-boss-sheet.png",
+        ):
+            img_path = ROOT / img_rel
+            self.assertTrue(img_path.is_file(), f"Missing reference image {img_rel}")
+            self.assertEqual(img_path.read_bytes()[:8], b"\x89PNG\r\n\x1a\n", f"Invalid PNG {img_rel}")
         with tempfile.TemporaryDirectory() as folder:
             proj = Path(folder)
             gamekit.init_project(type("Args", (), {"project": proj})())
-            for skill_name, script, profile in (
-                ("origami-model", "origami_kit.py", "origami-papercraft.json"),
-                ("voxel-model", "voxel_kit.py", "sharp-voxel.json"),
+            expected_resources = {
+                "origami-model": [
+                    "profiles/art/origami-papercraft.json",
+                    "skills/origami-model/references/examples/origami_dragon_boss.py",
+                    "skills/origami-model/references/examples/origami_rabbit_cute.py",
+                    "skills/origami-model/references/images/ref-origami-boss-dragon.png",
+                    "skills/origami-model/references/images/ref-origami-cute-crab.png",
+                    "skills/origami-model/references/images/ref-origami-cute-rabbit.png",
+                    "skills/origami-model/references/images/ref-origami-uv-texture.png",
+                    "skills/origami-model/references/style-spec.md",
+                    "skills/origami-model/scripts/origami_kit.py",
+                ],
+                "voxel-model": [
+                    "profiles/art/sharp-voxel.json",
+                    "skills/voxel-model/references/examples/voxel_cute_animals.py",
+                    "skills/voxel-model/references/examples/voxel_heroic_boss.py",
+                    "skills/voxel-model/references/images/ref-voxel-boss-sheet.png",
+                    "skills/voxel-model/references/images/ref-voxel-cute-sheet.png",
+                    "skills/voxel-model/references/style-spec.md",
+                    "skills/voxel-model/scripts/voxel_kit.py",
+                ],
+            }
+            for skill_name, profile in (
+                ("origami-model", "origami-papercraft.json"),
+                ("voxel-model", "sharp-voxel.json"),
             ):
                 res = gamekit.preflight(type("Args", (), {
                     "project": proj,
@@ -255,11 +292,7 @@ class Boundaries(unittest.TestCase):
                     "offline": True,
                 })())
                 self.assertEqual(res["status"], "READY")
-                self.assertEqual(res["skill_resources"], [
-                    f"profiles/art/{profile}",
-                    f"skills/{skill_name}/references/style-spec.md",
-                    f"skills/{skill_name}/scripts/{script}",
-                ])
+                self.assertEqual(res["skill_resources"], expected_resources[skill_name])
                 self.assertNotIn(f".gamekit/profiles/art/{profile}", res["context"])
 
 

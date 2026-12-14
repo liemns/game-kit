@@ -63,7 +63,20 @@ Instead of spending 200+ triangles on geometric eye/cheek/ear cutouts, paint her
 - **Do NOT** let hero UV islands overlap Smart UV Project islands; keep non-hero UVs strictly below `V = 0.46` and hero UVs strictly above `V = 0.54`.
 - **Do NOT** skip `export_and_verify_glb` or Cycles AgX 3-point studio inspection (`render_four_angle_sheet`, `render_wireframe`).
 
-## 6. Minimal Blender Script Template
+## 6. Visual References & Runnable Gold-Standard Examples
+
+Always inspect these bundled references before writing geometry, and compare your rendered 4-angle studio sheet against them:
+
+- **Visual Reference Sheets (`references/images/`)**:
+  - `references/images/ref-origami-cute-rabbit.png` — 4-angle studio reference for **Minimal Cute Papercraft** (164 tris, chubby Tearaway loaf body+head, wide flat-folded ears, stubby paper-tab feet, puff tail).
+  - `references/images/ref-origami-cute-crab.png` — 4-angle studio reference for **Minimal Cute Papercraft** (192 tris, flat folded shell + pincers + stubby legs).
+  - `references/images/ref-origami-uv-texture.png` — `512x512` cardstock texture layout showing disjoint top-half hero face/ear islands and subtle paper fiber grain.
+  - `references/images/ref-origami-boss-dragon.png` — 4-angle studio reference for **Predatory Boss Origami** (680 tris, sleek narrow skull, long S-neck, lean torso, crouched limbs with talons, 4-finger scalloped wings, dorsal spikes, whip tail).
+- **Runnable Blender Examples (`references/examples/`)**:
+  - `references/examples/origami_rabbit_cute.py` — complete runnable 164-tri Minimal Cute Origami Rabbit builder using `origami_kit.py`.
+  - `references/examples/origami_dragon_boss.py` — complete runnable ~680-tri Predatory Boss Origami Dragon builder using `origami_kit.py`.
+
+## 7. Minimal Blender Script Template
 
 ```python
 import sys

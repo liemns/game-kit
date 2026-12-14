@@ -46,7 +46,18 @@ This specification defines how to author 0-bevel Crossy Road / Pokémon Quest-st
 - **Do NOT** leave rotated limbs/wings disconnected from their parent box; use `add_limb_seg` and verify with `check_obb_connectivity`.
 - **Do NOT** rely on NLA evaluation alone for QA; explicitly bind `action` + `action_slot` during the 9-phase re-import check.
 
-## 7. Minimal Blender Script Template
+## 7. Visual References & Runnable Gold-Standard Examples
+
+Always inspect these bundled reference boards before writing geometry, and compare your rendered 4-angle studio sheet against them:
+
+- **Visual Reference Boards (`references/images/`)**:
+  - `references/images/ref-voxel-cute-sheet.png` — 4x2 grid of **Cute Sharp Voxel** creatures (`RABBIT`, `FOX`, `OWL`, `DEER`, `FROG`, `BEAR`, `BADGER`, `SNAIL`): chunky cubic head-to-body ratios (`~1:1` head-to-torso width), stubby limbs, broad clean color blocks, `#141618` black-only pixel eyes.
+  - `references/images/ref-voxel-boss-sheet.png` — 4x2 grid of **Heroic Boss Sharp Voxel** creatures (`BONE WARRIOR`, `BELL WARDEN`, `CRYPT BAT`, `GLASS ANGEL`, `WESTERN DRAGON`, `CRYSTAL DRAGON`, `VIOLET DRAGON`, `HORNED DRAGON`): `500–920` tris, layered armor/ribs/pauldrons, arched wing frames, glowing accents, thick connected necks.
+- **Runnable Blender Examples (`references/examples/`)**:
+  - `references/examples/voxel_cute_animals.py` — complete runnable builders for `rabbit`, `fox`, `owl`, `deer`, `frog` using `voxel_kit.py`.
+  - `references/examples/voxel_heroic_boss.py` — complete runnable builders for `crypt-bat`, `bone-warrior`, `bell-warden`, `crystal-dragon` using `voxel_kit.py`.
+
+## 8. Minimal Blender Script Template
 
 ```python
 import sys
