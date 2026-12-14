@@ -14,7 +14,7 @@ Models are fixed: the character library and the game's meshes keep their shapes.
 - Default edit scope: characters get material colours and roughness only; environments get material colours and painted pixel textures only. Removing parts, accessories, bone scale and added decoration happen only when the user asks for them in this run.
 - Game code must stay byte-identical once asset payloads and injected hooks are masked; `build.cjs` enforces it.
 - Budgets: output HTML at most +10% of the source; draw calls and triangles at most +20%.
-- Scripts live in this skill's `scripts/`; run `npm install` there once. `<skill>` below means this skill's folder.
+- Scripts live in this skill's `scripts/`; run `npm ci` there once. `<skill>` below means this skill's folder.
 
 ## Approval gates and new references
 
@@ -73,12 +73,14 @@ Ask what the user already has in mind before spending image generation on direct
    - **Audience**: who the ad targets. Suggest: men 18-34 mid-core.
    - **Scope**: characters, environment or both; for characters, which roles (list them from Step 0). Suggest: both, every role.
    - **Reference images**: any image to follow for palette, materials and mood (attach it). Suggest: none.
+   - **Image tool**: which image service may receive the game's screenshots and renders (Codex, OpenAI API, Gemini), or none (prompts only, the user pastes them). Suggest: the first that works, in the Step 3 order.
 3. Wait for the answer. "ok" takes every suggestion.
-4. Write `reskin/vN/intake.md` (theme, audience, scope with roles, reference paths, and which answers came from the user and which are defaults). Copy reference images into `reskin/vN/refs/`. Later steps read from this file.
+4. Write `reskin/vN/intake.md` (theme, audience, scope with roles, reference paths, allowed image tool, and which answers came from the user and which are defaults). Copy reference images into `reskin/vN/refs/`. Later steps read from this file.
 
 How the answers apply:
 - **Theme** given in words: it is one of the three directions in Step 2; the other two stay the skill's own.
 - **Reference images** given: all three directions are variations of the references (e.g. the reference palette as is, a bolder one, a warmer or cooler one); a theme given in words is applied on top of them. References give colour, materials and mood only: shapes still come from the game. Anything in a reference that needs a different shape (a hat, armour, a new prop) is not drawn; tell the user at Step 3 that it cannot carry over.
+- **Image tool**: the only service that receives screenshots, renders or references. "None": write the prompts out for the user instead of calling any service. Skipped intake ("tự làm hết") takes the default.
 - **Scope**: roles outside the scope keep their skin and colours (skip them in Steps 2-6). Characters only: skip Steps 7-8. Environment only: skip Steps 4-6 and leave every skin as it is. The gates per scope are in "Approval gates".
 
 ## Step 1: Library
@@ -101,7 +103,7 @@ Read [references/us-art-direction.md](references/us-art-direction.md) and [refer
 
 For each direction edit the clean shot in the game's orientation (key-art prompt in concept-prompts.md; clean shot first, skin renders after, reference images from `refs/` last). Size equals the clean shot's ratio: `1024x1536` portrait, `1536x1024` landscape. The key art fixes the theme and palette for both characters and environment; nothing is built from it directly.
 
-Image tool, first that works: Codex's built-in image generation (when running inside Codex) → `node <skill>/scripts/gen-image.mjs --ref <clean shot> --ref <renders...> --size <1024x1536 | 1536x1024>` (Codex CLI, then OpenAI API) → the Gemini skill `ck:ai-multimodal` → write the prompts out for the user to paste into ChatGPT with the clean shot attached first. Tell the user which tool you used.
+Image tool, the one allowed in `intake.md` (default: first that works, in this order): Codex's built-in image generation (when running inside Codex) → `node <skill>/scripts/gen-image.mjs --ref <clean shot> --ref <renders...> --size <1024x1536 | 1536x1024>` (Codex CLI, then OpenAI API) → the Gemini skill `ck:ai-multimodal` → write the prompts out for the user to paste into ChatGPT with the clean shot attached first. Tell the user which tool you used.
 
 Reject and regenerate any image whose objects moved, changed shape or were added. Check it against the ad-safety list. Save to `reskin/vN/concepts/` (Codex's own tool writes to `~/.codex/generated_images/<session>/`; copy from there). Show the three, numbered 1-3, each with the pitch from us-art-direction.md (theme, palette family, audience), and end with the gate 1 question. The user names one, switches the audience, asks for new ones, or mixes. Repeat until one is named, then go to Step 4.
 

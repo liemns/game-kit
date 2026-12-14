@@ -8,17 +8,11 @@ Phiên bản: **3.0.0** (xem [Thay đổi](#thay-đổi)).
 
 ## Cài đặt
 
-1. Chép thư mục `pro-team-3d-reskin` vào:
-   - Codex: `~/.codex/skills/`
-   - Claude Code: `~/.claude/skills/` hoặc `.claude/skills/` của dự án
-2. Cài thư viện cho script (cần Node.js 20 trở lên):
+1. Skill đi kèm plugin GameKit, nằm ở `skills/pro-team-3d-reskin` trong thư mục plugin. Không cần chép riêng vào `~/.codex/skills/` hay `~/.claude/skills/`.
+2. Cài thư viện cho script (cần Node.js 20 trở lên), chạy trong thư mục skill của plugin:
 
 ```powershell
-cd ~/.codex/skills/pro-team-3d-reskin
-```
-
-```powershell
-npm install
+npm ci
 ```
 
 3. Script chụp ảnh dùng Playwright 1.65.1 (trùng bản trong `SushiHarbor`). Nếu máy chưa có trình duyệt của Playwright, script tự dùng Chrome hoặc Edge có sẵn. Muốn cài riêng thì chạy:
@@ -50,7 +44,7 @@ Gọi skill và đưa file game:
 
 Skill hỏi bạn 1 lần lúc đầu, rồi dừng chờ duyệt ở 4 cổng. Nhân vật làm xong và chốt trước, môi trường làm sau:
 
-0. **Intake** (sau khi phân tích game): skill tóm tắt game (title, lối chơi, camera, hướng màn hình, các vai) rồi hỏi gộp trong 1 tin: theme mong muốn, nhóm người chơi mục tiêu, phạm vi đổi (nhân vật / môi trường / vai nào), ảnh ref. Mỗi câu có sẵn gợi ý, trả lời "ok" là dùng hết gợi ý. Câu nào đã nói trong lệnh gọi skill thì không hỏi lại; nói "tự làm hết" thì bỏ qua bước này (các cổng bên dưới vẫn giữ). Có ảnh ref thì cả 3 hướng key art đều là biến thể theo ảnh ref (chỉ lấy màu, chất liệu, mood; không lấy hình khối).
+0. **Intake** (sau khi phân tích game): skill tóm tắt game (title, lối chơi, camera, hướng màn hình, các vai) rồi hỏi gộp trong 1 tin: theme mong muốn, nhóm người chơi mục tiêu, phạm vi đổi (nhân vật / môi trường / vai nào), ảnh ref, công cụ sinh ảnh được phép nhận screenshot game (hoặc không dùng công cụ nào, chỉ in prompt). Mỗi câu có sẵn gợi ý, trả lời "ok" là dùng hết gợi ý. Câu nào đã nói trong lệnh gọi skill thì không hỏi lại; nói "tự làm hết" thì bỏ qua bước này (các cổng bên dưới vẫn giữ). Có ảnh ref thì cả 3 hướng key art đều là biến thể theo ảnh ref (chỉ lấy màu, chất liệu, mood; không lấy hình khối).
 1. **Chọn 1 trong 3 ảnh key art**: 3 hướng theme và bảng màu khác nhau, đều là screenshot game được tô màu lại (ít nhất 1 hướng mang chất Mỹ). Mỗi hướng ghi rõ nhóm người chơi mục tiêu; bạn đổi nhóm, yêu cầu sinh lại hoặc trộn các hướng ngay ở bước này. Phải nói rõ số ("chọn số 2"); chỉ "ok" thì skill hỏi lại.
 2. **Duyệt concept nhân vật**: mỗi vai là 1 ảnh theo bố cục [assets/character-review-format.webp](assets/character-review-format.webp): góc 3/4 to bên trái, rồi trước / nghiêng / sau, nền xám nhạt, không có chữ. Bạn nói **"bắt đầu reskin"** (hoặc ok / duyệt / chốt / làm đi) thì skill mới chọn animation và đổi màu model.
 3. **Chốt nhân vật**: skill gửi render model thật (cùng bố cục, đặt dưới concept) và ảnh trong game có nhân vật mới. Nói **"chốt nhân vật"** (hoặc ok / chốt); muốn sửa thì nói phần cần sửa, sửa bao nhiêu vòng cũng được.
