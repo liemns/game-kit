@@ -72,13 +72,15 @@ Ask what the user already has in mind before spending image generation on direct
    - **Theme**: a theme or direction already in mind? Suggest: none, the skill proposes three.
    - **Audience**: who the ad targets. Suggest: men 18-34 mid-core.
    - **Scope**: characters, environment or both; for characters, which roles (list them from Step 0). Suggest: both, every role.
-   - **Reference images**: suggest attaching images or linking references for palette, materials and mood when usable references are missing. Use web search as the fallback.
-3. Wait for other decisions that still need the user's answer. "ok" takes every suggestion. If there are no usable references, follow GameKit's shared reference rule before proposing themes, including when intake is skipped. Record the source links and use web references to guide palette, materials and mood while editing the game's own screenshots and renders.
-4. Write `reskin/vN/intake.md` (theme, audience, scope with roles, reference paths, and which answers came from the user and which are defaults). Copy reference images into `reskin/vN/refs/`. Later steps read from this file.
+   - **Reference images**: reuse suitable project or user references. If none are available, suggest attaching images or links for palette, materials and mood, and use web search as the fallback.
+   - **Image tool**: record which service may receive the game's screenshots, renders and references (Codex, OpenAI API, Gemini), or choose prompts only. Default to Codex's built-in image generation when available in the current session, or prompts only.
+3. Wait only for other decisions that still need the user's answer. Whenever suitable references are missing, including when intake is skipped, follow GameKit's shared reference rule before proposing themes. Record source links, what each reference informs and any browsing constraint.
+4. Write `reskin/vN/intake.md` (theme, audience, scope with roles, reference paths and source links, allowed image tool, and which answers came from the user and which are defaults). Copy reference images into `reskin/vN/refs/`. Later steps read from this file.
 
 How the answers apply:
 - **Theme** given in words: it is one of the three directions in Step 2; the other two stay the skill's own.
 - **Reference images** given: all three directions are variations of the references (e.g. the reference palette as is, a bolder one, a warmer or cooler one); a theme given in words is applied on top of them. References give colour, materials and mood only: shapes still come from the game. Anything in a reference that needs a different shape (a hat, armour, a new prop) is not drawn; tell the user at Step 3 that it cannot carry over.
+- **Image tool**: use the recorded choice. For prompts only, write out the prompts for the user. If intake is skipped, use the default. An external provider requires authorization for the provider and references, including when the selected tool is unavailable.
 - **Scope**: roles outside the scope keep their skin and colours (skip them in Steps 2-6). Characters only: skip Steps 7-8. Environment only: skip Steps 4-6 and leave every skin as it is. The gates per scope are in "Approval gates".
 
 ## Step 1: Library
@@ -101,7 +103,7 @@ Read [references/us-art-direction.md](references/us-art-direction.md) and [refer
 
 For each direction edit the clean shot in the game's orientation (key-art prompt in concept-prompts.md; clean shot first, skin renders after, reference images from `refs/` last). Size equals the clean shot's ratio: `1024x1536` portrait, `1536x1024` landscape. The key art fixes the theme and palette for both characters and environment; nothing is built from it directly.
 
-Image tool, first that works: Codex's built-in image generation (when running inside Codex) → `node <skill>/scripts/gen-image.mjs --ref <clean shot> --ref <renders...> --size <1024x1536 | 1536x1024>` (Codex CLI, then OpenAI API) → the Gemini skill `ck:ai-multimodal` → write the prompts out for the user to paste into ChatGPT with the clean shot attached first. Tell the user which tool you used.
+Use the image tool recorded in `intake.md`. For the CLI helper, pass `--provider codex` or `--provider openai` explicitly to select the authorized provider. If the selected tool is unavailable, report it and provide prompts unless the user authorizes another provider. Tell the user which tool you used.
 
 Reject and regenerate any image whose objects moved, changed shape or were added. Check it against the ad-safety list. Save to `reskin/vN/concepts/` (Codex's own tool writes to `~/.codex/generated_images/<session>/`; copy from there). Show the three, numbered 1-3, each with the pitch from us-art-direction.md (theme, palette family, audience), and end with the gate 1 question. The user names one, switches the audience, asks for new ones, or mixes. Repeat until one is named, then go to Step 4.
 

@@ -1,12 +1,12 @@
 ---
 name: model-3d
-description: Create or modify game meshes, UVs and materials against asset budgets and art direction, or reskin characters and environments in a single-file Three.js playable.
+description: Create or edit game meshes, UVs and materials. Reskin 3D characters and environments in single-file Three.js playables, including US-market ads and TikTok Mini Games. Review concepts against real screenshots and renders, then update materials, build the reskin HTML and validate gameplay.
 ---
 
 Read ../../core/contract.md once per session. Before every invocation run `python "<plugin-root>/tools/gamekit.py" preflight --project "<game-root>" --skill model-3d`; add `--task <id>` for task work. Plugin-root is two levels above this skill directory. Load only listed context. If preflight is BLOCKED or RELOAD_REQUIRED, do not continue dependent mutations.
 
-For a single-file Three.js HTML reskin, use [workflow.md](workflow.md) and its preflight-listed resources for concept review, material and texture changes, HTML build and runtime QA. Preserve the source HTML and gameplay. Use the project's approved budgets. The helpers require Node.js 20+, the dependencies locked in `package-lock.json` and a Playwright-compatible browser. When authorized, run `npm ci` from the skill directory. Use external image providers only with authorization for the provider and references.
+For a single-file Three.js HTML reskin, follow [workflow.md](workflow.md) and its approval gates. Preserve the source HTML and gameplay, and use approved budgets. Helpers require Node.js 20+, locked dependencies and a Playwright-compatible browser. Run `npm ci` when authorized. Use external image providers only with authorization for the provider and references.
 
-For mesh creation or editing, read asset rules and the selected art profile. For origami papercraft or sharp voxel assets, delegate to `origami-model` or `voxel-model` instead. Establish units, pivot, scale and target budgets before modeling. Check geometry, normals, UVs, materials, silhouettes and multi-angle previews. Validate actual engine import where required. Do not claim a Blender/engine connection unless available.
+For meshes, read asset rules and the art profile. Use `origami-model` or `voxel-model` for those styles. Set units, pivot, scale and budgets first. Check geometry, normals, UVs, materials, silhouettes and multi-angle previews. Verify engine import where required and report unavailable connections.
 
-Use ../../core/workflow.md for task creation and handoff only when needed. Return a short result, findings, checks and remaining blockers.
+Return a short result, findings, checks and remaining blockers.

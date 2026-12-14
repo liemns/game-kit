@@ -131,7 +131,7 @@ def search_appstore(name: str, country: str, limit: int) -> list[dict]:
     )
     req = urllib.request.Request(
         f"https://itunes.apple.com/search?{query}",
-        headers={"User-Agent": "game-naming-skill/1.0"},
+        headers={"User-Agent": "game-naming/1.0"},
     )
     with urllib.request.urlopen(req, timeout=20) as resp:
         data = json.load(resp)
