@@ -25,11 +25,14 @@ for (const r of refs) if (!fs.existsSync(r)) { console.error(`Reference not foun
 const prompt = fs.readFileSync(promptFile, 'utf8').trim();
 const size = opt('--size', '1024x1536');
 const codexImages = path.join(os.homedir(), '.codex', 'generated_images');
-const codex = process.platform === 'win32' ? 'codex.exe' : 'codex';
+const isWin = process.platform === 'win32';
 const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
 
+// Windows runs `codex` (a .cmd shim) through cmd.exe, which splits unquoted arguments on spaces.
+const shellArg = a => (isWin && /[\s"&|<>^()]/.test(a) ? `"${a.replace(/"/g, '""')}"` : a);
+
 function hasCodex() {
-  const r = spawnSync(codex, ['--version'], { encoding: 'utf8' });
+  const r = spawnSync('codex', ['--version'], { encoding: 'utf8', shell: isWin });
   return r.status === 0;
 }
 
@@ -57,11 +60,11 @@ async function viaCodex() {
     refs.length ? 'Edit the FIRST attached image: keep its composition, camera, shapes and proportions exactly; change only what the prompt asks. Any other attached images are references.' : '',
     'Image prompt:', prompt,
   ].filter(Boolean).join('\n');
-  const cliArgs = ['exec', '--skip-git-repo-check', ...refs.map(r => `--image=${r}`)];
+  const cliArgs = ['exec', '--skip-git-repo-check', ...refs.map(r => shellArg(`--image=${r}`))];
   await new Promise((resolve, reject) => {
-    const child = spawn(codex, cliArgs, { stdio: ['pipe', 'inherit', 'inherit'] });
+    const child = spawn('codex', cliArgs, { stdio: ['pipe', 'inherit', 'inherit'], shell: isWin });
     const timer = setTimeout(() => { child.kill(); reject(new Error('codex exec timed out after 10 minutes')); }, 600000);
-    child.on('error', error => { clearTimeout(timer); reject(error); });
+    child.on('error', reject);
     child.on('exit', code => { clearTimeout(timer); code === 0 ? resolve() : reject(new Error(`codex exec exited with ${code}`)); });
     child.stdin.end(instruction);
   });

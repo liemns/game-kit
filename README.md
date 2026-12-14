@@ -18,7 +18,7 @@ Khung plugin game dùng chung cho **Codex, Gemini CLI và Claude Code**. Python 
 | Skill | Dùng khi |
 |---|---|
 | `pro-team-game-naming` | Đặt tên game và kiểm tra trùng trên App Store, Google Play. |
-| `model-3d` | Đổi màu, vật liệu và theme 3D trong playable Three.js một file HTML. |
+| `pro-team-3d-reskin` | Đổi màu, vật liệu và theme 3D trong playable Three.js một file HTML. |
 | `ui-reskin` | Reskin UI theo reference của Artist và duyệt qua UI Preview Gallery. |
 | `monetization` | Thiết kế hoặc audit monetization TikTok Mini Games và Android theo preset của Gameflix v4.0.0. |
 | `runtime-validation` | Chẩn đoán runtime, đo hiệu năng và xác minh bản build. Quy trình TikTok có case study Send Me Flying về lần tối ưu của Antigravity và các bản sửa tiếp theo. |

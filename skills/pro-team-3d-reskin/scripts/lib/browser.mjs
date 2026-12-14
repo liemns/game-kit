@@ -20,73 +20,31 @@ export async function launch() {
   throw new Error(`No browser for Playwright. Run "npx playwright install chromium" in the skill folder.\n${first.message.split('\n')[0]}`);
 }
 
-function isWithin(root, file) {
-  const relative = path.relative(root, file);
-  return relative !== '' && !path.isAbsolute(relative) && relative.split(path.sep)[0] !== '..';
-}
-
 // files: { id: absolutePath } served at /f/<id>; three.js served at /three/...
 export async function withBrowser({ files = {}, html = '', viewport = { width: 1024, height: 1024 } }, fn) {
-  const threeRoot = fs.realpathSync(path.join(SKILL_ROOT, 'node_modules', 'three'));
   const server = http.createServer((req, res) => {
-    let url;
-    try {
-      url = decodeURIComponent(req.url.split('?')[0]);
-    } catch {
-      res.writeHead(400).end();
-      return;
-    }
+    const url = decodeURIComponent(req.url.split('?')[0]);
+    let file = null;
     if (url === '/favicon.ico') { res.writeHead(204); res.end(); return; }
     if (url === '/' || url === '/index.html') { res.writeHead(200, { 'content-type': 'text/html' }); res.end(html); return; }
-
-    let file;
-    try {
-      if (url.startsWith('/three/')) {
-        const candidate = path.resolve(threeRoot, url.slice('/three/'.length));
-        if (isWithin(threeRoot, candidate)) {
-          const resolved = fs.realpathSync(candidate);
-          if (isWithin(threeRoot, resolved)) file = resolved;
-        }
-      } else if (url.startsWith('/f/')) {
-        const id = url.slice('/f/'.length);
-        if (Object.hasOwn(files, id)) file = files[id];
-      }
-      if (!file || !fs.statSync(file).isFile()) {
-        res.writeHead(404).end();
-        return;
-      }
-    } catch {
-      res.writeHead(404).end();
-      return;
-    }
-
-    const stream = fs.createReadStream(file);
-    stream.once('open', () => {
-      res.writeHead(200, { 'content-type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream' });
-      stream.pipe(res);
-    });
-    stream.once('error', () => {
-      if (res.headersSent) res.destroy();
-      else res.writeHead(404).end();
-    });
-    res.once('close', () => stream.destroy());
+    if (url.startsWith('/three/')) file = path.join(SKILL_ROOT, 'node_modules', 'three', url.slice(7));
+    else if (url.startsWith('/f/')) file = files[url.slice(3)];
+    if (!file || !fs.existsSync(file)) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { 'content-type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream' });
+    fs.createReadStream(file).pipe(res);
   });
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${server.address().port}`;
-  let browser;
+  const browser = await launch();
   try {
-    browser = await launch();
     const page = await browser.newPage({ viewport });
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
     return await fn({ page, base, errors, browser });
   } finally {
-    try {
-      await browser?.close();
-    } finally {
-      server.close();
-    }
+    await browser.close();
+    server.close();
   }
 }
 

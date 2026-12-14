@@ -3,7 +3,7 @@
   "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "Helper scripts for the single-file Three.js reskin workflow.",
+  "description": "Helper scripts for the pro-team-3d-reskin skill.",
   "engines": {
     "node": ">=20"
   },

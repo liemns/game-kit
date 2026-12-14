@@ -14,7 +14,7 @@ Models are fixed: the character library and the game's meshes keep their shapes.
 - Default edit scope: characters get material colours and roughness only; environments get material colours and painted pixel textures only. Removing parts, accessories, bone scale and added decoration happen only when the user asks for them in this run.
 - Game code must stay byte-identical once asset payloads and injected hooks are masked; `build.cjs` enforces it.
 - Budgets: output HTML at most +10% of the source; draw calls and triangles at most +20%.
-- Scripts live in `<skill>/scripts/`. When setup is authorized, run `npm ci` from `<skill>`, the directory containing `package-lock.json`. For browser checks use a local Chrome or Edge supported by Playwright, or install its Chromium with `npx playwright install chromium`.
+- Scripts live in this skill's `scripts/`; run `npm install` there once. `<skill>` below means this skill's folder.
 
 ## Approval gates and new references
 
@@ -72,8 +72,8 @@ Ask what the user already has in mind before spending image generation on direct
    - **Theme**: a theme or direction already in mind? Suggest: none, the skill proposes three.
    - **Audience**: who the ad targets. Suggest: men 18-34 mid-core.
    - **Scope**: characters, environment or both; for characters, which roles (list them from Step 0). Suggest: both, every role.
-   - **Reference images**: suggest attaching images or linking references for palette, materials and mood when usable references are missing. Use web search as the fallback.
-3. Wait for other decisions that still need the user's answer. "ok" takes every suggestion. If there are no usable references, follow GameKit's shared reference rule before proposing themes, including when intake is skipped. Record the source links and use web references to guide palette, materials and mood while editing the game's own screenshots and renders.
+   - **Reference images**: any image to follow for palette, materials and mood (attach it). Suggest: none.
+3. Wait for the answer. "ok" takes every suggestion.
 4. Write `reskin/vN/intake.md` (theme, audience, scope with roles, reference paths, and which answers came from the user and which are defaults). Copy reference images into `reskin/vN/refs/`. Later steps read from this file.
 
 How the answers apply:
