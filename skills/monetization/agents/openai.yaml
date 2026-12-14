@@ -1,0 +1,20 @@
+interface:
+  display_name: Monetization
+  short_description: Design and audit game ads, IAP and economy flows
+  default_prompt: Use $monetization with the Gameflix workflow. Interactive by default (ask and wait for
+    my approval before each phase); run without stopping only when I pass `mode: auto`.
+    Pick TikTok/Android, inspect gameplay and source, detect the game family and load
+    its preset (Merge-Launch, Combat Racing, Merge-Battle Arena, Walk-around Tycoon,
+    Crowd/Gate Runner), then design Rewarded ads plus Interstitial at navigation points,
+    convert free ground boosters into step-on Ads boosters and walk-around tycoon helpers
+    into Ads pads, export the plan file, and in Interactive mode ask whether to implement it in the game.
+    Reply in Vietnamese.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

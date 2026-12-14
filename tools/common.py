@@ -72,11 +72,21 @@ def revision(project):
     except (OSError, subprocess.TimeoutExpired):
         return None
 
+def plugin_files(folder):
+    ignored_dirs = {".git", ".gamekit", "__pycache__", "node_modules", ".library-cache"}
+    local_config = ROOT / "skills" / "model-3d" / "config.local.json"
+    for current, dirs, files in os.walk(folder):
+        dirs[:] = [name for name in dirs if name not in ignored_dirs]
+        for name in files:
+            path = Path(current) / name
+            if path != local_config and path.suffix != ".pyc" and path.is_file():
+                yield path
+
+
 def source_digest():
     paths = [ROOT / "gamekit.json"]
     for folder in ("core", "skills", "tools", "profiles", "templates", "adapters"):
-        paths.extend(p for p in (ROOT / folder).rglob("*")
-                     if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc")
+        paths.extend(plugin_files(ROOT / folder))
     result = hashlib.sha256()
     for path in sorted(paths):
         result.update(path.relative_to(ROOT).as_posix().encode())

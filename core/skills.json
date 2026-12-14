@@ -13,17 +13,33 @@
     "project.json",
     "art-direction.json",
     "code-standards.json",
-    "architecture.json"
+    "architecture.json",
+    "validation.json"
   ],
   "model-3d": [
     "project.json",
     "art-direction.json",
-    "asset-rules.json"
+    "asset-rules.json",
+    "runtime-budget.json",
+    "validation.json"
+  ],
+  "origami-model": [
+    "project.json",
+    "art-direction.json",
+    "asset-rules.json",
+    "profiles/art/origami-papercraft.json"
+  ],
+  "voxel-model": [
+    "project.json",
+    "art-direction.json",
+    "asset-rules.json",
+    "profiles/art/sharp-voxel.json"
   ],
   "runtime-validation": [
     "project.json",
     "runtime-budget.json",
-    "validation.json"
+    "validation.json",
+    "checks.json"
   ],
   "game-qa": [
     "project.json",
@@ -67,5 +83,8 @@
   "code-validation": [
     "project.json",
     "validation.json"
+  ],
+  "game-naming": [
+    "project.json"
   ]
 }

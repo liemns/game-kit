@@ -9,7 +9,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from common import (ROOT, config_digest, contained, digest, git, load, revision,
+from common import (ROOT, config_digest, contained, digest, git, load, plugin_files, revision,
                     save, source_digest, task_dir, validate)
 from update import check, version
 from auto_update import apply as apply_update
@@ -112,9 +112,20 @@ def preflight(args):
         errors.extend(lock_errors(project, args.task))
         brief = load(task_dir(project, args.task) / "brief.json")
         validate(brief, "brief")
-    context = [".gamekit/" + name for name in routes[args.skill]]
-    proposal = []
+    project_files = []
+    resources = []
     for name in routes[args.skill]:
+        if name.startswith("profiles/"):
+            profile = contained(ROOT / "profiles", name.removeprefix("profiles/"))
+            if profile.is_file():
+                resources.append(profile)
+            else:
+                errors.append("Missing bundled skill profile: " + name)
+        else:
+            project_files.append(name)
+    context = [".gamekit/" + name for name in project_files]
+    proposal = []
+    for name in project_files:
         path = project / ".gamekit" / name
         if path.exists():
             value = load(path)
@@ -127,11 +138,21 @@ def preflight(args):
     if not errors and not args.offline:
         update = apply_update(data, update, project, project / ".gamekit" / "cache", task=args.task)
     reload_needed = update.get("install_status") == "UPDATED_RELOAD_REQUIRED"
-    return {"status": "BLOCKED" if errors else ("RELOAD_REQUIRED" if reload_needed else "READY"), "skill": args.skill,
-            "version": data["version"], "context": context,
-            "unapproved_profiles": proposal,
-            "update": update,
-            "errors": errors, "note": "READY means structurally valid; resolve relevant unapproved decisions before dependent edits."}
+    result = {"status": "BLOCKED" if errors else ("RELOAD_REQUIRED" if reload_needed else "READY"), "skill": args.skill,
+              "version": data["version"], "context": context,
+              "unapproved_profiles": proposal,
+              "update": update,
+              "errors": errors, "note": "READY means structurally valid; resolve relevant unapproved decisions before dependent edits."}
+    skill_root = ROOT / "skills" / args.skill
+    for name in ("workflow.md", "package.json", "package-lock.json", "requirements.txt"):
+        file = skill_root / name
+        if file.is_file():
+            resources.append(file)
+    for folder in ("assets", "references", "scripts"):
+        resources.extend(plugin_files(skill_root / folder))
+    if resources:
+        result["skill_resources"] = sorted(path.relative_to(ROOT).as_posix() for path in resources)
+    return result
 
 def run_checks(args):
     project = args.project.resolve()
@@ -284,6 +305,10 @@ def validate_plugin(args):
     if found != set(routes):
         errors.append("Skill routing does not match skill folders")
     for name in routes:
+        for entry in routes[name]:
+            if entry.startswith("profiles/") and not contained(
+                    ROOT / "profiles", entry.removeprefix("profiles/")).is_file():
+                errors.append(name + ": missing bundled profile " + entry)
         path = ROOT / "skills" / name / "SKILL.md"
         text = path.read_text(encoding="utf-8")
         if not text.startswith("---\nname: " + name + "\ndescription: "):
@@ -301,8 +326,8 @@ def validate_plugin(args):
             validate(load(path), path.stem)
         except ValueError as exc:
             errors.append(path.name + ": " + str(exc))
-    for path in ROOT.rglob("*.json"):
-        if ".gamekit" not in path.parts and "__pycache__" not in path.parts:
+    for path in plugin_files(ROOT):
+        if path.suffix == ".json":
             load(path)
     return {"status": "FAIL" if errors else "PASS", "skills": len(routes), "errors": errors,
             "host_validation": "separate native validation/smoke tests required"}

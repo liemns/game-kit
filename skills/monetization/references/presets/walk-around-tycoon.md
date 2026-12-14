@@ -1,0 +1,26 @@
+# Preset: Walk-around Tycoon (source: Sushi Take Away Offline playable)
+
+Loop: 3D idle/tycoon restaurant — the player walks the shop, serves orders, collects cash; floor pads build stations, tables, seat upgrades, hires, delivery riders, homes and new areas (festival, rooftop, street); plus upgrades, crew, outfits, decor and timed boosts. Revenue model: Ads-only (cash economy). Placement count: 9 RV groups + 1 Interstitial.
+
+| ID | Trigger | Reward | Conditions / caps | Free path | UI |
+| --- | --- | --- | --- | --- | --- |
+| `unlock:<padId>` | **In-world**: walk onto a rewarded floor pad; ad starts immediately; re-arms after leaving. Required pads also show a "WATCH AD" retry CTA | Build/unlock that pad (station, table, 4-seat upgrade, hire, homes, auto line, bulk truck) | Tutorial done, prerequisites met, player in the zone, not riding (except area-3 pads) | By pad type: required non-area-1 pads always show "PAY $cost"; area-1 progress pads allow cash only after unavailable/no-fill; optional pads (tables, seats, hires, homes) are ad-only and not prerequisites of other pads | Pad "▶ AD"; CTA "WATCH AD" + pad name; "PAY $x" |
+| `upgrade-<key>` | Tap an upgrade price **when cash is short** | That upgrade level | Still eligible at the same level | Pay cash when affordable | Price button with green "▶ AD" badge (see [upgrades](../upgrades.md)) |
+| `crew-<key>` | Tap a crew hire/level button in the upgrade panel | That crew hire/level | Ads-only: no cash price; still eligible at the same level | None | Button with "▶ AD" badge, no price |
+| `decor-<id>` | Tap a decoration price when cash is short and an ad is ready | Decoration (happiness) | Once per decor | Cash price | Price + AD badge |
+| `pack-<packId>` | Pack popup → reward button | Bundle, e.g. Welcome: $500 + "Sushi Master" outfit + 5-min helper; Expansion: $1,500 + Lantern Kitchen wall + 10-min helper; Festival: $3,000 + … | Once per pack; area packs appear after the area's required pad | None | "Watch one ad to claim all three rewards." |
+| `festival-cash-boost` | **In-world**: walk onto the Cash Boost pad (area 2 open) | Cash = base + step × (unlocked pads + upgrades + crew levels + packs + outfits); base/step 2000/25 patio, 6500/50 street, 18000/75 roof | 300 s cooldown, shown "Cash Boost · m:ss" | None | 3D price badge + AD badge |
+| `rush-hour` | **In-world**: walk onto the Rush spot (after table t1, with crew) | 2× customer pay for 120 s | Ready again after the rush ends + 65 s (pre-patio) / 85 s (patio) / 240 s (street) | None | "2× Pay" |
+| `power-<area>` | **In-world**: walk onto an area's Power Spot (needs crew) | 2× crew and station speed in that area for 120 s | Re-offered after the boost ends; one per area | None | "Power Spot", "<Area> · 2× Speed" |
+| `purchase_refund:<padId>` | Button shown right after buying a table/station pad with cash (or an outfit unlocked by progress) | Refund 50% of the price paid (outfit case: cash equal to 50% of the last pad price, mark as adaptation) | Once per pad/outfit; offer visible 20 s, shown only in a safe state (no modal, popup, reveal, camera pan) | Ignore the offer | "Xem ads hoàn lại 50% tiền" + Ads icon |
+| `unlock_ad_break` (Interstitial) | **Automatic** (preset exception, no button): 2 s after buying a table/station pad with cash, or after an outfit unlocks via progress; ticket expires after 20 s | None | Tutorial done; ≥60 s accumulated play; 60 s cooldown since any ad; one ticket at a time; once per pad/outfit; only in a safe state (no modal, popup, reveal, camera pan, hidden page); cancelled if the player takes `purchase_refund` or a cash fallback | — | Real interstitial (TikTok `createInterstitialAd` / Android `showInterstitial`) |
+
+Ads behavior: on present, movement released and game marked presenting. Cash fallback only when not granted, definitive, never shown, and status is unavailable/no-fill. Messages: "Video unavailable. Please try again." / "...You can pay cash or retry." Rewarded Ad timeout 145 s.
+
+## Differences from source build
+
+- `unlock_ad_break`: kept as in the build (automatic Interstitial, 60 s cooldown on both platforms); preset adds the voluntary `purchase_refund` RV at the same moment. On TikTok the source build showed it via the rewarded unit with no reward (`showAdBreak`); the preset uses the real TikTok interstitial. **Needs confirmation with TikTok review / An GD**: this ad fires automatically mid-play (not between levels), while TikTok's guidance places interstitials at natural breaks.
+- Offline build uses a mock "Finish/Cancel" dialog — valid for playables; release builds need a real SDK provider.
+- Missed-pack return rewards (`SUSHI_RETURN_REWARDS`) not traced; not part of the preset.
+- Helpers: if a station unlock/upgrade in the game also gives a helper, apply [Helpers unlocked by Ads](../tycoon.md#helpers-unlocked-by-ads) — the helper moves to its own Ads pad next to the station (`unlock:<padId>` behavior: ads-only, re-arms after leaving). Hire pads that are already separate keep their row above.
+- Crew hires/levels in the upgrade panel: the source build sells them for cash (Ads when short); the preset makes them Ads-only (`crew-<key>`), matching the helper rule.

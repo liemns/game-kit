@@ -1,0 +1,5 @@
+# TikTok Mini Game performance
+
+1. Identify the intended device, phase, gameplay scenario, quality preset, source revision and exact running bundle. For a handoff, recover the previous diff, claims and measurements, then compare them with the current source and assembled bundle. Reproduce the reported symptom before selecting a fix where device access permits. Follow [baseline and triage](references/baseline.md).
+2. Select targeted changes using [CPU and rendering](references/optimization.md). Preserve output parity and approved budgets. Measure before and after in the same scenario. Keep native host changes scoped to the confirmed engine and API versions. Use [the Send Me Flying case](references/send-me-flying.md) for a worked example of auditing and correcting an earlier Antigravity pass.
+3. Follow [build and verification](references/verification.md). Build from current sources into a fresh output, prove byte parity with the generated payload, and label DevTools and official artifacts correctly. Retest the original scenario on the target device when available. Report missing evidence and compliance blockers explicitly.

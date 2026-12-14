@@ -1,0 +1,26 @@
+{
+  "id": "sharp-voxel",
+  "status": "proposal",
+  "principles": [
+    "0-bevel sharp voxel boxes (12 tris/box, flatShading)",
+    "Strict <= 1000 tris, 1 mesh, 1 Animal_VertexPalette material with BYTE_COLOR CORNER Palette vertex colors (Roughness 0.78, Metallic 0.0)",
+    "#141618 black-only pixel eyes with no white sclera or glints",
+    "Thick connected necks and limb roots verified by 15-axis 3D OBB SAT (1 connected component)",
+    "Automatic coplanar-face overlap nudging to eliminate z-fighting",
+    "Grounded z=0 with uniform physical sizing (>= 0.6125 height floor) and closed non-static 24 fps Idle (1..49) and Move (1..41) NLA clips"
+  ],
+  "review": [
+    "Silhouette and species readability from front/side/3-4/back",
+    "Zero coplanar z-fighting",
+    "Zero floating or detached boxes across 9 animation phases",
+    "Black-only eyes",
+    "Single mesh/material and <= 1000 tris on independent GLB re-import"
+  ],
+  "project_must_define": [
+    "reference images",
+    "physical height target & minimum floor",
+    "palette",
+    "gait (biped, quad, hop, swim, fly)",
+    "triangle budget"
+  ]
+}

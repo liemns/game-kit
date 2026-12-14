@@ -6,12 +6,26 @@ Khung plugin game dùng chung cho **Codex, Gemini CLI và Claude Code**. Python 
 
 ## Có gì
 
-- 14 skill ngắn: bootstrap, art direction, UI reskin, 3D, runtime, QA, monetization và chuẩn hóa/review code.
+- 17 skill cho bootstrap, đặt tên game, art direction, UI reskin, 3D (bao gồm origami papercraft và sharp voxel), runtime, QA, monetization và chuẩn hóa/review code.
 - Một lõi tiêu chuẩn, một nguồn skill cho ba agent; không sao chép ba bộ hướng dẫn.
 - Project profile JSON có schema; task có scope, tiêu chí nghiệm thu, khóa phiên bản và handoff.
 - Tự kiểm tra phiên bản trên main, cache 24 giờ; tự cập nhật qua CLI của host khi dự án không có task mở.
 - Runner cho các lệnh kiểm tra đã cấu hình, báo cáo gọn; xác minh revision, phạm vi và SHA-256 bằng chứng.
-- Hai art profile mẫu: stylized low-poly và pixel art. Chúng là đề xuất, chưa phải art direction đã duyệt.
+- Bốn art profile mẫu: stylized low-poly, pixel art, origami papercraft và sharp voxel. Chúng là đề xuất, chưa phải art direction đã duyệt.
+
+### Workflow của team
+
+| Skill | Dùng khi |
+|---|---|
+| `game-naming` | Đặt tên game và kiểm tra trùng trên App Store, Google Play. |
+| `model-3d` | Đổi màu, vật liệu và theme 3D trong playable Three.js một file HTML. |
+| `ui-reskin` | Reskin UI theo reference của Artist và duyệt qua UI Preview Gallery. |
+| `monetization` | Thiết kế hoặc audit monetization TikTok Mini Games và Android theo preset của Gameflix v4.0.0. |
+| `runtime-validation` | Chẩn đoán runtime, đo hiệu năng và xác minh bản build. Quy trình TikTok có case study Send Me Flying về lần tối ưu của Antigravity và các bản sửa tiếp theo. |
+
+Preflight liệt kê tài nguyên đi kèm của các workflow này trong `skill_resources`. Cài dependency cho công cụ của skill khi cần. CLI GameKit vẫn chỉ dùng thư viện chuẩn Python.
+
+Khi bắt đầu task đồ hoạ, GameKit gợi ý người dùng gửi ảnh hoặc link tham chiếu. Nếu chưa có ref phù hợp, agent tự tìm qua web, ghi nguồn và tiếp tục theo art direction của dự án.
 
 ## Bắt đầu
 

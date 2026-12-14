@@ -216,6 +216,52 @@ class Boundaries(unittest.TestCase):
     def test_plugin_layout(self):
         self.assertEqual(gamekit.validate_plugin(None)["status"], "PASS")
 
+    def test_3d_style_skills_and_scripts(self):
+        import ast
+        routes = load(ROOT / "core" / "skills.json")
+        for skill_name in ("origami-model", "voxel-model"):
+            self.assertIn(skill_name, routes)
+        for profile_name in ("origami-papercraft.json", "sharp-voxel.json"):
+            profile = load(ROOT / "profiles" / "art" / profile_name)
+            self.assertEqual(profile["status"], "proposal")
+        for script_rel in (
+            "skills/origami-model/scripts/origami_kit.py",
+            "skills/voxel-model/scripts/voxel_kit.py",
+        ):
+            src = (ROOT / script_rel).read_text(encoding="utf-8")
+            tree = ast.parse(src, filename=script_rel)
+            allowed_third_party = {"bpy", "bmesh", "mathutils"}
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    for alias in node.names:
+                        top = alias.name.split(".")[0]
+                        if top not in sys.stdlib_module_names and top not in allowed_third_party:
+                            self.fail(f"Unexpected dependency {top} in {script_rel}")
+                elif isinstance(node, ast.ImportFrom) and node.module:
+                    top = node.module.split(".")[0]
+                    if top not in sys.stdlib_module_names and top not in allowed_third_party:
+                        self.fail(f"Unexpected dependency {top} in {script_rel}")
+        with tempfile.TemporaryDirectory() as folder:
+            proj = Path(folder)
+            gamekit.init_project(type("Args", (), {"project": proj})())
+            for skill_name, script, profile in (
+                ("origami-model", "origami_kit.py", "origami-papercraft.json"),
+                ("voxel-model", "voxel_kit.py", "sharp-voxel.json"),
+            ):
+                res = gamekit.preflight(type("Args", (), {
+                    "project": proj,
+                    "skill": skill_name,
+                    "task": None,
+                    "offline": True,
+                })())
+                self.assertEqual(res["status"], "READY")
+                self.assertEqual(res["skill_resources"], [
+                    f"profiles/art/{profile}",
+                    f"skills/{skill_name}/references/style-spec.md",
+                    f"skills/{skill_name}/scripts/{script}",
+                ])
+                self.assertNotIn(f".gamekit/profiles/art/{profile}", res["context"])
+
 
 if __name__ == "__main__":
     unittest.main()

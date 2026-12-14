@@ -1,0 +1,24 @@
+{
+  "id": "origami-papercraft",
+  "status": "proposal",
+  "principles": [
+    "Flat-shaded folded paper planes built from lofted N-gon rings with alternating diagonal creases",
+    "Matte cardstock material (Roughness 0.88, Specular IOR Level 0.25) with subtle procedural fiber grain",
+    "Disjoint hero UV islands (512x512 sRGB) for painted facial and wing details instead of high-tri cutout geometry",
+    "Watertight single-mesh GLB (150-250 tris minimal cute / 400-750 tris predatory boss)"
+  ],
+  "review": [
+    "Crisp facet light and shadow read under 3-point studio lighting",
+    "Zero UV overlap on painted hero panels",
+    "Watertight manifold shell with grounded min_z = 0",
+    "Accurate species silhouette (minimal cute loaf vs sleek predatory boss)"
+  ],
+  "project_must_define": [
+    "reference images",
+    "scale",
+    "variant (minimal-cute vs boss-predatory)",
+    "cardstock palette",
+    "triangle budget",
+    "animation/rigging requirement"
+  ]
+}
