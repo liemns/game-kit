@@ -2,7 +2,7 @@
 
 Ưu tiên chỉ dẫn trực tiếp của Artist, vai trò của ảnh được Artist gán, quy chuẩn đã duyệt còn hiệu lực, moodboard chung và quy ước UI hiện hành. Nếu mẫu mới mâu thuẫn với phần đã duyệt, xác định phạm vi được yêu cầu. Hỏi khi thiếu thông tin khiến không thể triển khai hoặc mâu thuẫn chưa có cách giải quyết. Ghi lựa chọn nhỏ có thể suy ra vào Design System.
 
-Khi bắt đầu task, gợi ý Artist gửi ảnh hoặc link nếu chưa có ref phù hợp từ Artist hoặc dự án. Nếu chưa có ref, tự tìm qua web và lưu link nguồn cùng phần dùng để tham chiếu. Chọn ref theo hệ UI và art direction đã duyệt.
+Khi bắt đầu task, gợi ý Artist gửi ảnh hoặc link nếu chưa có ref phù hợp từ Artist hoặc dự án. Nếu chưa có ref, tự tìm qua web và lưu link nguồn cùng phần dùng để tham chiếu. Chọn ref theo hệ UI và art direction đã duyệt. Reference dùng để tạo 3 concept ở gate concept của [workflow](../workflow.md); reference mới gửi sau đó làm mất hiệu lực lựa chọn cũ và chạy lại gate.
 
 Trích theo nhóm và theo state, ghi nguồn, giả định và đơn vị. Ghi shape, silhouette, tỷ lệ, kích thước, radius, palette, độ bão hòa/sáng/tương phản, gradient (màu đầu/cuối, hướng), chất liệu (flat/matte/glossy/metallic), stroke (vị trí, màu, độ dày, opacity), shadow (màu, opacity, offset, blur), extrusion, bevel, font, weight, size, outline, căn chỉnh, phân cấp, padding/margin/gap, safe area và 9-slice. Map normal, pressed, selected, disabled, locked và các trạng thái thực tế. Ghi số đo là ước lượng khi ảnh không cho giá trị chính xác. Artist dùng các tiêu chí này để đối chiếu kết quả.
 

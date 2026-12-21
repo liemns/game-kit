@@ -8,7 +8,7 @@ Tiêm fixture trong môi trường review (số tiền lớn, tên dài, multili
 
 ## Trạng thái và phạm vi
 
-Dùng [UI_APPROVALS.json](../assets/templates/UI_APPROVALS.json). Lưu dữ liệu trong dự án qua service dev/review hoặc cơ chế ghi của engine. Nếu lưu backing store khác, cung cấp snapshot JSON bền vững theo quy ước dự án để phiên AI sau đọc được. Ưu tiên một nguồn sự thật và kiểm tra cả reload lẫn phiên mới. Local storage, chat, ảnh, copy trạng thái và im lặng không tạo phê duyệt. Artist chỉ cần bấm **Approve**. Nếu muốn sửa thêm, Artist trao đổi qua chat. Không yêu cầu nhập feedback hoặc gửi xác nhận qua chat.
+Dùng [UI_APPROVALS.json](../assets/templates/UI_APPROVALS.json). Lưu dữ liệu trong dự án qua service dev/review hoặc cơ chế ghi của engine. Nếu lưu backing store khác, cung cấp snapshot JSON bền vững theo quy ước dự án để phiên AI sau đọc được. Ưu tiên một nguồn sự thật và kiểm tra cả reload lẫn phiên mới. Local storage, chat, ảnh, copy trạng thái và im lặng không tạo phê duyệt cho UI đã triển khai. Chat chỉ mở gate concept trước khi triển khai (xem [workflow](../workflow.md)); gate đó cho phép bắt đầu làm, không thay cho Approve. Artist chỉ cần bấm **Approve**. Nếu muốn sửa thêm, Artist trao đổi qua chat. Không yêu cầu nhập feedback hoặc gửi xác nhận qua chat.
 
 | Trạng thái | Ý nghĩa |
 |---|---|

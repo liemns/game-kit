@@ -2,6 +2,11 @@
 
 All notable changes to GameKit are documented in this file.
 
+## [0.1.6]
+
+### Changed
+- `ui-reskin` now has a concept gate before any UI change that sets or changes the visual direction: it shows three numbered concepts edited from real screenshots, the user picks one, then confirms "bắt đầu reskin". New references void earlier picks and restart the gate with three variations. The workflow is now 8 steps; chat opens only the concept gate, while Gallery Approve remains the sole durable approval of implemented UI.
+
 ## [0.1.5]
 
 ### Changed
