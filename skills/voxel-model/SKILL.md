@@ -3,7 +3,7 @@ name: voxel-model
 description: Author 0-bevel sharp Crossy/Pokemon-Quest voxel 3D models in Blender with OBB connectivity, NLA animations, and GLB QA.
 ---
 
-Read ../../core/contract.md once per session. Before every invocation run `python "<plugin-root>/tools/gamekit.py" preflight --project "<game-root>" --skill voxel-model`; add `--task <id>` for task work. Plugin-root is two levels above this skill directory. Load only listed context. If preflight is BLOCKED or RELOAD_REQUIRED, do not continue dependent mutations.
+Read ../../core/contract.md once per session. Each invocation run python "<plugin-root>/tools/gamekit.py" preflight --project "<game-root>" --skill voxel-model --brief. Root is two levels up. Add --task <id> for tasks. Load only listed context. BLOCKED or RELOAD_REQUIRED stops dependent work.
 
 Before modeling, read references/style-spec.md and ../../profiles/art/sharp-voxel.json, inspect the visual reference boards in references/images/ (`ref-voxel-cute-sheet.png`, `ref-voxel-boss-sheet.png`), and read the closest gold-standard example in references/examples/.
 

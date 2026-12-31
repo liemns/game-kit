@@ -3,10 +3,8 @@ name: ui-reskin
 description: Reskin scoped UI in an existing VGAMES game from Artist references, maintain its design system, verify source and runtime behavior, and prepare real game UI for Artist approval in the UI Preview Gallery. Use when the user asks to reskin or restyle game UI (HUD, popups, buttons, icons, frames, panels, fonts), apply Artist reference images or a UI design system to a game, build or update the UI Preview Gallery, or mentions ui-reskin.
 ---
 
-Read ../../core/contract.md once per session. Before every invocation run `python "<plugin-root>/tools/gamekit.py" preflight --project "<game-root>" --skill ui-reskin`; add `--task <id>` for task work. Plugin-root is two levels above this skill directory. Load only listed context. If preflight is BLOCKED or RELOAD_REQUIRED, do not continue dependent mutations.
+Read ../../core/contract.md once per session. Each invocation run python "<plugin-root>/tools/gamekit.py" preflight --project "<game-root>" --skill ui-reskin --phase <phase> --guide --brief. Add --task <id> for tasks. Stop dependent edits on BLOCKED or RELOAD_REQUIRED. Root is two levels up.
 
-Follow the 8-step process in [workflow.md](workflow.md) and its preflight-listed resources. Its concept gate overrides every step: edit nothing until the user picks one of three concepts, then says "bắt đầu reskin". Keep gameplay, save data, prices, unlocks, rewards, callbacks and interaction flows. Only the Artist's Approve button in the Gallery records durable approval. Report missing source, build, runtime or visual evidence.
+Follow [workflow.md](workflow.md) including both concept gates and all eight steps. Only Artist Approve in Gallery grants durable approval. Preserve gameplay, purchases, saves, analytics, navigation and callbacks. Map states and tokens first. Separate mockup from runtime evidence. Report gaps.
 
-Map screen states and design tokens before edits. Preserve purchase logic, analytics and navigation within the approved scope. Check target sizes, text overflow, input, disabled/loading/error states and engine interaction. Record mockup and running-game evidence separately.
-
-Return a short result, findings, checks and remaining blockers.
+Combine phases with repeated --phase. Use start for 1–3, design for 4, assets for 5, layout/buttons/tabs for 6, feedback for revisions, qa for 7 and delivery for 8. Use full if uncertain. Read only listed context. Reuse visible guidance via --seen <guideKey>. For --master/--component family previews or tools/context_ui.py geometry summaries, read ../../core/context-ui.md. Never replace QA inputs. Check input, states, text overflow, hit areas and engine behavior. Always run applicable QA. Return concise results, checks and blockers.

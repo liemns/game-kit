@@ -2,6 +2,20 @@
 
 All notable changes to GameKit are documented in this file.
 
+## [0.2.0] - 2026-12-31
+
+### Added
+- `ui-reskin` V4.1: Auto Layout engine (`assets/layout.js`) for DOM and Canvas, with shared button and tab controls.
+- Layout Contract and Component Master templates with guard scripts, sprite9 (9-slice) tooling, delta UI review and Standard/Deep quality gates.
+- `references/lean-ui.md` and `references/deep-qa.md`, plus unit tests and browser smoke scripts for the new tooling. Component Master checks need the optional `jsonschema` and Pillow packages.
+
+- V4.2 phased context for `ui-reskin`: `preflight --phase ... --guide --brief` returns only the reference sections the current phase needs, `--seen` skips guidance still in context, and `--master`/`--component` preview component families read-only (`tools/context_ui.py`, `core/context-ui.md`). Plain `preflight` still returns the same JSON.
+
+### Changed
+- All 17 skills use a shorter preflight preamble with `--brief`.
+- GameKit commands always print UTF-8, so Vietnamese guidance no longer fails on default Windows code pages.
+- `ui-reskin` workflow steps 5-8 now use the new layout, control and QA tooling. Steps 1-4, including the concept gate, are unchanged.
+
 ## [0.1.6]
 
 ### Changed
