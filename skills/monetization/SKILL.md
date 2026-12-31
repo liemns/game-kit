@@ -3,7 +3,7 @@ name: monetization
 description: Design, audit or integrate ads, IAP and economy flows with sandbox validation, including Gameflix presets for TikTok Mini Games and Android.
 ---
 
-Read ../../core/contract.md once per session. Before every invocation run `python "<plugin-root>/tools/gamekit.py" preflight --project "<game-root>" --skill monetization`; add `--task <id>` for task work. Plugin-root is two levels above this skill directory. Load only listed context. If preflight is BLOCKED or RELOAD_REQUIRED, do not continue dependent mutations.
+Read ../../core/contract.md once per session. Each invocation run python "<plugin-root>/tools/gamekit.py" preflight --project "<game-root>" --skill monetization --brief. Root is two levels up. Add --task <id> for tasks. Load only listed context. BLOCKED or RELOAD_REQUIRED stops dependent work.
 
 Read project monetization policy and existing integration. Cover success, failure, cancellation, timeout, duplicate callback, restore and offline behavior where relevant. Validate server/client responsibility and entitlement consistency. Default to sandbox; production prices, placements and release changes require task authorization.
 

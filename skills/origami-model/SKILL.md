@@ -3,7 +3,7 @@ name: origami-model
 description: Author flat-shaded origami papercraft 3D models in Blender with cardstock textures, disjoint hero UVs, and GLB QA.
 ---
 
-Read ../../core/contract.md once per session. Before every invocation run `python "<plugin-root>/tools/gamekit.py" preflight --project "<game-root>" --skill origami-model`; add `--task <id>` for task work. Plugin-root is two levels above this skill directory. Load only listed context. If preflight is BLOCKED or RELOAD_REQUIRED, do not continue dependent mutations.
+Read ../../core/contract.md once per session. Each invocation run python "<plugin-root>/tools/gamekit.py" preflight --project "<game-root>" --skill origami-model --brief. Root is two levels up. Add --task <id> for tasks. Load only listed context. BLOCKED or RELOAD_REQUIRED stops dependent work.
 
 Before modeling, read references/style-spec.md and ../../profiles/art/origami-papercraft.json, inspect the matching visual references in references/images/ (`ref-origami-cute-rabbit.png`, `ref-origami-cute-crab.png`, `ref-origami-boss-dragon.png`, `ref-origami-uv-texture.png`), and read the closest gold-standard example in references/examples/.
 

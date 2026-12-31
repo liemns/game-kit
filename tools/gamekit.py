@@ -13,6 +13,7 @@ from common import (ROOT, config_digest, contained, digest, git, load, plugin_fi
                     save, source_digest, task_dir, validate)
 from update import check, version
 from auto_update import apply as apply_update
+import context_ui
 
 def metadata():
     data = load(ROOT / "gamekit.json")
@@ -152,7 +153,7 @@ def preflight(args):
         resources.extend(plugin_files(skill_root / folder))
     if resources:
         result["skill_resources"] = sorted(path.relative_to(ROOT).as_posix() for path in resources)
-    return result
+    return context_ui.focus(args, result, project)
 
 def run_checks(args):
     project = args.project.resolve()
@@ -361,6 +362,12 @@ def main(argv=None):
             command.add_argument("--check", action="append", required=True)
         if name == "preflight":
             command.add_argument("--offline", action="store_true")
+            command.add_argument("--phase", choices=context_ui.PHASES, action="append")
+            command.add_argument("--guide", action="store_true")
+            command.add_argument("--brief", action="store_true")
+            command.add_argument("--seen")
+            command.add_argument("--master", help="Project-relative resolved master, for reading only")
+            command.add_argument("--component", action="append")
     commands.add_parser("validate-plugin")
     command = commands.add_parser("update-check")
     command.add_argument("--project", type=Path, default=Path.cwd())
@@ -379,8 +386,13 @@ def main(argv=None):
             result = globals()[args.command.replace("-", "_")](args)
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         result = {"status": "BLOCKED", "error": str(exc)}
+    if getattr(args,"brief",False) and result.get("status")=="READY":
+        print(context_ui.brief(result))
+        return 0
     print(json.dumps(result, ensure_ascii=False, separators=(",", ":"), allow_nan=False))
     return 1 if result.get("status") in ("FAIL", "BLOCKED") else 0
 
 if __name__ == "__main__":
+    # Guidance is Vietnamese; the default Windows code page cannot encode it.
+    sys.stdout.reconfigure(encoding="utf-8")
     sys.exit(main())
