@@ -2,6 +2,16 @@
 
 All notable changes to GameKit are documented in this file.
 
+## [0.2.0] - 2026-12-31
+
+### Added
+- `ui-reskin` V4.1: Auto Layout engine (`assets/layout.js`) for DOM and Canvas, with shared button and tab controls.
+- Layout Contract and Component Master templates with guard scripts, sprite9 (9-slice) tooling, delta UI review and Standard/Deep quality gates.
+- `references/lean-ui.md` and `references/deep-qa.md`, plus unit tests and browser smoke scripts for the new tooling. Component Master checks need the optional `jsonschema` and Pillow packages.
+
+### Changed
+- `ui-reskin` workflow steps 5-8 now use the new layout, control and QA tooling. Steps 1-4, including the concept gate, are unchanged.
+
 ## [0.1.6]
 
 ### Changed

@@ -20,6 +20,7 @@ class Updates(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.cache = Path(self.temp.name)
         self.meta = copy.deepcopy(gamekit.metadata())
+        self.meta["version"] = "0.1.0"  # older than the fake remote release, whatever ships
         self.meta["repository"] = "example/gamekit"
         self.meta["update"]["source"] = "release"
         self.calls = []
